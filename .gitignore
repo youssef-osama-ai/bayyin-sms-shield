@@ -19,11 +19,18 @@ sms_shield_app/android/local.properties
 bayyin_worker/node_modules/
 bayyin_worker/.wrangler/
 
-# Avoid duplicate 20MB APK inside web folder (root Bayyin_v1.0.apk is tracked)
+# Avoid duplicate 20MB APK inside web folder (root Bayyin_v1.0.apk
+# Large regenerable dataset CSVs & binary models (rebuildable via scripts in README.md)
+sms_shield_nlp/data/*.csv
+sms_shield_nlp/artifacts/*.joblib is tracked)
 bayyin_web/assets/Bayyin_v1.0.apk
+# Large regenerable dataset CSVs & binary models (rebuildable via scripts in README.md)
+sms_shield_nlp/data/*.csv
+sms_shield_nlp/artifacts/*.joblib
 
-# Old intermediate presentation drafts (Final deliverables are tracked)
+# Old intermediate presentation drafts & scratch image exports (Final deliverables are tracked)
 deliverables/Bayyin_AIE241_Studio_Masterpiece.*
+deliverables/Bayyin_AIE241_Studio_Masterpiece_speaker_notes.md
 deliverables/Bayyin_Presentation_Dark3D.pptx
 deliverables/Bayyin_Presentation_Cinematic.pptx
 deliverables/Bayyin_Presentation_Ultra.pptx
@@ -31,6 +38,16 @@ deliverables/Bayyin_Presentation_Black.pptx
 deliverables/Bayyin_Presentation_3D_Animated_AIE241.pptx
 deliverables/Bayyin_Presentation_AIE241.pptx
 deliverables/Bayyin_Technical_Report_AIE241.docx
+deliverables/charts_dark/
+deliverables/charts_ice/
+deliverables/assets_3d/
+deliverables/Bayyin_Logo_*.png
+deliverables/Bayyin_Official_Logo.png
+Neon Shield Eye Cybersecurity App Icon.png
+Bayyin_v1.0.apk
+# Large regenerable dataset CSVs & binary models (rebuildable via scripts in README.md)
+sms_shield_nlp/data/*.csv
+sms_shield_nlp/artifacts/*.joblib
 
 # OS & Editor Junk
 .DS_Store
