@@ -1,0 +1,386 @@
+{
+  "leakage_check": {
+    "train_unique_exact": 66526,
+    "test_unique_exact": 16632,
+    "exact_text_overlap": 0,
+    "normalized_text_overlap": 2316,
+    "normalized_overlap_pct": 17.6444
+  },
+  "majority_class_baseline": {
+    "accuracy": 0.5132,
+    "precision": 0.5132,
+    "recall": 1.0,
+    "macro_f1": 0.3392,
+    "scam_f1": 0.6783
+  },
+  "controlled_comparison": {
+    "A_raw_word_unigrams": {
+      "accuracy": 0.9945,
+      "precision": 0.9996,
+      "recall": 0.9896,
+      "macro_f1": 0.9945,
+      "scam_f1": 0.9946
+    },
+    "B_normalized_word_unigrams": {
+      "accuracy": 0.9946,
+      "precision": 0.9998,
+      "recall": 0.9898,
+      "macro_f1": 0.9946,
+      "scam_f1": 0.9948
+    },
+    "C_normalized_word_1_2": {
+      "accuracy": 0.9943,
+      "precision": 0.9995,
+      "recall": 0.9895,
+      "macro_f1": 0.9943,
+      "scam_f1": 0.9945
+    },
+    "D_normalized_word_1_2_plus_char_3_5": {
+      "accuracy": 0.9957,
+      "precision": 1.0,
+      "recall": 0.9916,
+      "macro_f1": 0.9957,
+      "scam_f1": 0.9958
+    }
+  },
+  "category_counts": {
+    "safe_arabic_public": 15295,
+    "bank_impersonation": 8500,
+    "fake_prize": 8500,
+    "wallet_fraud": 8500,
+    "phishing_delivery": 7500,
+    "fake_job_investment": 6500,
+    "safe_personal": 5918,
+    "safe_otp": 5000,
+    "safe_official": 5000,
+    "safe_hard_ham": 4757,
+    "safe_bilingual_sms": 4505,
+    "arabic_public_spam": 2541,
+    "bilingual_sms_scam": 642
+  },
+  "rarest_class": {
+    "name": "bilingual_sms_scam",
+    "count": 642
+  },
+  "error_analysis": {
+    "total_test_samples": 16632,
+    "false_negatives_count": 93,
+    "false_positives_count": 0,
+    "fn_by_source": {
+      "hf_arabic_spam_ham": 55,
+      "hf_anwaarma_spam": 19,
+      "uci_sms_spam_real": 19
+    },
+    "sample_false_negatives": [
+      {
+        "source": "hf_anwaarma_spam",
+        "sender": "AR-SPAM",
+        "body": "هل سبق لك أن لاحظت أنه عندما تقود ، فإن أي شخص يذهب أبطأ منك هو أحمق وكل شخص يقود أسرع منك هو مجنون؟",
+        "p_hybrid": 0.0127,
+        "p_l3_tfidf": 0.0188,
+        "p_l4_w2v": 0.0106,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "SMS. ac sun0819 posts HELLO:\\You seem cool",
+        "p_hybrid": 0.3528,
+        "p_l3_tfidf": 0.6567,
+        "p_l4_w2v": 0.0405,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "Hi I'm sue. I am 20 years old and work as a lapdancer. I love sex. Text me live - I'm i my bedroom now. text SUE to 89555. By TextOperator G2 1DA 150ppmsg 18+",
+        "p_hybrid": 0.4128,
+        "p_l3_tfidf": 0.7188,
+        "p_l4_w2v": 0.1394,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "Can U get 2 phone NOW? I wanna chat 2 set up meet Call me NOW on 09096102316 U can cum here 2moro Luv JANE xx Callså£1/minmoremobsEMSPOBox45PO139WA",
+        "p_hybrid": 0.3335,
+        "p_l3_tfidf": 0.598,
+        "p_l4_w2v": 0.0806,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_anwaarma_spam",
+        "sender": "AR-SPAM",
+        "body": "حاول SPEEDCHAT, txt SPEEDCHAT إلى 80155, إذا كنت لا تحب em txt SWAP والحصول على محادثة جديدة!",
+        "p_hybrid": 0.424,
+        "p_l3_tfidf": 0.7529,
+        "p_l4_w2v": 0.1161,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "Back 2 work 2morro half term over! Can U C me 2nite 4 some sexy passion B4 I have 2 go back? Chat NOW 09099726481 Luv DENA Calls å£1/minMobsmoreLKPOBOX177HP51FL",
+        "p_hybrid": 0.4582,
+        "p_l3_tfidf": 0.8611,
+        "p_l4_w2v": 0.0373,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "تعليم عن بعد دورات اونلاين انجليزي قياس كفايات ستب توفل ايلتس الطائف الطايف صباح الخير مساء الخير معاهد",
+        "p_hybrid": 0.1907,
+        "p_l3_tfidf": 0.2511,
+        "p_l4_w2v": 0.2149,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "الازواج ما كان صعب عليك تخيله سيصبح  حقيقه وانت مستمتع بشعور ولذةبخا و تعرض جسمها لصديقها بعد سفر زوجها و تمحنه لكي  ي",
+        "p_hybrid": 0.4615,
+        "p_l3_tfidf": 0.4515,
+        "p_l4_w2v": 0.8096,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "هنا راحتك ️ ️ العلاج الأفضل ️ أهلا وسهلا بكم أصدقائي حياة صحيه سعيدة بانتظاركم ان شاء اله️ ️ مضمون",
+        "p_hybrid": 0.3298,
+        "p_l3_tfidf": 0.5847,
+        "p_l4_w2v": 0.092,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "Sorry I missed your call let's talk when you have the time. I'm on 07090201529",
+        "p_hybrid": 0.0959,
+        "p_l3_tfidf": 0.1709,
+        "p_l4_w2v": 0.0251,
+        "p_l2_regex": 0.0
+      }
+    ]
+  },
+  "end_to_end_trace": {
+    "input": {
+      "sender": "01122334455",
+      "body": "عميل البنك الأهلي العزيز تم إيقاف بطاقتك البنكية مؤقتاً، حدث بياناتك عبر cib-verify-eg.top/login وأدخل CVV"
+    },
+    "output": {
+      "status": "SCAM",
+      "ui_badge_color": "RED",
+      "risk_score": 100,
+      "is_scam": true,
+      "disable_links": true,
+      "category_key": "bank_impersonation",
+      "category_ar": "انتحال بنكي وتحديث بيانات",
+      "recommendation_ar": "احذر! لا تضغط على أي رابط ولا تشارك أي بيانات. يُنصح بحظر المُرسِل فوراً.",
+      "reasons_ar": [
+        "انتحال شخصية: المُرسِل رقم موبايل شخصي (01122334455) لكنه يتحدث بصفة جهة رسمية (البنك الأهلي المصري)",
+        "طلب بيانات بنكية أو شخصية حساسة (رقم الكارت / CVV / OTP / رقم قومي)",
+        "أسلوب ضغط واستعجال أو تهديد بإيقاف الحساب/البطاقة",
+        "يحتوي على رابط مشبوه أو مختصر (cib-verify-eg.top/login)",
+        "تحليل العبارات (TF-IDF N-Grams) رصد أنماط احتيال قوية مثل: (__url__، عبر، عبر __url__)",
+        "التحليل الدلالي (Word2Vec Embeddings) يطابق أسلوب ومعاني رسائل النصب المصرية"
+      ],
+      "highlighted_spans": [
+        {
+          "text": "تم إيقاف بطاقتك",
+          "start": 25,
+          "end": 40,
+          "type": "urgency_threat",
+          "severity": "high"
+        },
+        {
+          "text": "حدث بياناتك",
+          "start": 57,
+          "end": 68,
+          "type": "urgency_threat",
+          "severity": "high"
+        },
+        {
+          "text": "cib-verify-eg.top/login",
+          "start": 73,
+          "end": 96,
+          "type": "suspicious_url",
+          "severity": "high"
+        },
+        {
+          "text": "CVV",
+          "start": 103,
+          "end": 106,
+          "type": "sensitive_data_request",
+          "severity": "high"
+        }
+      ],
+      "extracted": {
+        "urls": [
+          "cib-verify-eg.top/login"
+        ],
+        "suspicious_urls": [
+          "cib-verify-eg.top/login"
+        ],
+        "phones": [],
+        "amounts": [],
+        "otp_code": null,
+        "entities": [
+          {
+            "text": "البنك الأهلي المصري",
+            "matched_span": "البنك الاهلي",
+            "label": "ORG",
+            "meaning": "Companies, agencies, institutions, etc.",
+            "subtype": "BANK"
+          }
+        ],
+        "sender_type": "PERSONAL_MOBILE",
+        "structured_info": {
+          "emails": [],
+          "phones": [],
+          "dates": [],
+          "times": [],
+          "courses": [],
+          "fees": [],
+          "total_fees": 0,
+          "hashtags": [],
+          "mentions": [],
+          "urls": [
+            "cib-verify-eg.top/login"
+          ],
+          "top_words": [
+            [
+              "عميل",
+              1
+            ],
+            [
+              "البنك",
+              1
+            ],
+            [
+              "الأهلي",
+              1
+            ]
+          ]
+        }
+      },
+      "labs_breakdown": {
+        "lab_1_inspector_ner": {
+          "source": "Lab 1 — NLTK Tokenization, Text Stats & spaCy POS/NER",
+          "risk_score": 65.0,
+          "word_count": 15,
+          "unique_word_count": 15,
+          "sentence_count": 1,
+          "longest_word": "cib-verify-eg.top/login",
+          "impersonation_detected": true,
+          "impersonated_entity": "البنك الأهلي المصري",
+          "entities": [
+            {
+              "text": "البنك الأهلي المصري",
+              "matched_span": "البنك الاهلي",
+              "label": "ORG",
+              "meaning": "Companies, agencies, institutions, etc.",
+              "subtype": "BANK"
+            }
+          ],
+          "spacy_entities": [
+            {
+              "text": "عميل البنك الأهلي",
+              "label": "ORG",
+              "meaning": "Companies, agencies, institutions, etc."
+            },
+            {
+              "text": "بطاقتك البنكية",
+              "label": "PERSON",
+              "meaning": "People, including fictional"
+            },
+            {
+              "text": "CVV",
+              "label": "ORG",
+              "meaning": "Companies, agencies, institutions, etc."
+            }
+          ],
+          "pos_summary": {
+            "nouns": [
+              "عميل",
+              "البنك",
+              "الأهلي",
+              "العزيز",
+              "تم",
+              "إيقاف",
+              "بطاقتك",
+              "البنكية",
+              "مؤقتاً",
+              "،",
+              "حدث",
+              "CVV"
+            ],
+            "verbs": [
+              "عبر"
+            ],
+            "adjectives": [
+              "بياناتك",
+              "وأدخل"
+            ]
+          }
+        },
+        "lab_2_regex_shield": {
+          "source": "Lab 2 — Regular Expressions (re + Counter + show + Mini Extractor)",
+          "risk_score": 100.0,
+          "matched_rules": [
+            "sensitive_data_request",
+            "urgency_threat"
+          ],
+          "normalized_text": "عميل البنك الاهلي العزيز تم ايقاف بطاقتك البنكيه موقتا، حدث بياناتك عبر __URL__ وادخل CVV",
+          "highlighted_text_show": "عميل البنك الأهلي العزيز [تم إيقاف بطاقتك] البنكية مؤقتاً، [حدث بياناتك] عبر [cib-verify-eg.top/login] وأدخل [CVV]",
+          "top_words": [
+            [
+              "عميل",
+              1
+            ],
+            [
+              "البنك",
+              1
+            ],
+            [
+              "الأهلي",
+              1
+            ]
+          ]
+        },
+        "lab_3_tfidf_ngrams": {
+          "source": "Lab 3 — CountVectorizer, TF-IDF N-Grams, Co-occurrence & Cosine Similarity",
+          "scam_probability": 100.0,
+          "text_only_probability": 98.7,
+          "scam_centroid_cosine": 0.1651,
+          "safe_centroid_cosine": 0.0597,
+          "bow_sparsity": 0.999235,
+          "top_suspicious_ngrams": [
+            "__url__",
+            "عبر",
+            "عبر __url__",
+            "بياناتك",
+            "ايقاف"
+          ]
+        },
+        "lab_4_word2vec_sgns": {
+          "source": "Lab 4 — Static Word Embeddings (Word2Vec SGNS + Context Windows)",
+          "scam_probability": 99.8,
+          "semantic_category_ar": "انتحال بنكي وتحديث بيانات",
+          "cosine_similarity": 0.8372,
+          "context_window_sample": {
+            "center": "البنكيه",
+            "context": [
+              "ايقاف",
+              "بطاقتك",
+              "موقتا،",
+              "حدث"
+            ]
+          },
+          "sgns_final_epoch_loss": 0.7906
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "dataset_total": 83158,
+  "train_size": 66526,
+  "test_size": 16632,
+  "sources": {
+    "egyptian_corpus": 60175,
+    "hf_arabic_spam_ham": 12955,
+    "uci_sms_spam_real": 5147,
+    "hf_anwaarma_spam": 4881
+  },
+  "vocab_sizes": {
+    "lab3_bow_vocab": 20059,
+    "lab3_word_ngrams": 35000,
+    "lab3_char_ngrams": 45000,
+    "lab4_word2vec_vocab": 8868
+  },
+  "lab_diagnostics": {
+    "lab3_bow_sparsity": 0.999235,
+    "lab3_tfidf_word_sparsity": 0.999206,
+    "lab3_manual_tfidf_verified": true,
+    "lab3_top_cooccurrence_pairs": [
+      {
+        "w1": "علي",
+        "w2": "ادخل",
+        "count": 409
+      },
+      {
+        "w1": "الرقم",
+        "w2": "السري",
+        "count": 285
+      },
+      {
+        "w1": "علي",
+        "w2": "رقم",
+        "count": 259
+      },
+      {
+        "w1": "من",
+        "w2": "بنك",
+        "count": 249
+      },
+      {
+        "w1": "علي",
+        "w2": "جنيه",
+        "count": 237
+      },
+      {
+        "w1": "علي",
+        "w2": "الرابط",
+        "count": 237
+      },
+      {
+        "w1": "ادخل",
+        "w2": "او",
+        "count": 229
+      },
+      {
+        "w1": "علي",
+        "w2": "كاش",
+        "count": 211
+      },
+      {
+        "w1": "علي",
+        "w2": "السري",
+        "count": 170
+      },
+      {
+        "w1": "عبر",
+        "w2": "الرابط",
+        "count": 166
+      }
+    ],
+    "lab4_sgns_epoch_losses": [
+      1.7335,
+      1.0565,
+      0.9769,
+      0.9038,
+      0.876,
+      0.8336,
+      0.8049,
+      0.7906
+    ]
+  },
+  "benchmark_comparison": {
+    "Lab_2_Regex_Only": {
+      "accuracy": 0.9149,
+      "precision": 0.9982,
+      "recall": 0.8356,
+      "f1_score": 0.9097,
+      "confusion_matrix": [
+        [
+          8083,
+          13
+        ],
+        [
+          1403,
+          7133
+        ]
+      ]
+    },
+    "Lab_3_TFIDF_NGrams_Only": {
+      "accuracy": 0.9957,
+      "precision": 1.0,
+      "recall": 0.9916,
+      "f1_score": 0.9958,
+      "confusion_matrix": [
+        [
+          8096,
+          0
+        ],
+        [
+          72,
+          8464
+        ]
+      ]
+    },
+    "Lab_4_Word2Vec_SGNS_Only": {
+      "accuracy": 0.9872,
+      "precision": 0.9902,
+      "recall": 0.9848,
+      "f1_score": 0.9875,
+      "confusion_matrix": [
+        [
+          8013,
+          83
+        ],
+        [
+          130,
+          8406
+        ]
+      ]
+    },
+    "Full_4_Lab_Hybrid_Engine": {
+      "accuracy": 0.9944,
+      "precision": 1.0,
+      "recall": 0.9891,
+      "f1_score": 0.9945,
+      "confusion_matrix": [
+        [
+          8096,
+          0
+        ],
+        [
+          93,
+          8443
+        ]
+      ]
+    }
+  },
+  "per_source_test_performance": {
+    "egyptian_corpus": {
+      "test_samples": 12036,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          4136,
+          0
+        ],
+        [
+          0,
+          7900
+        ]
+      ]
+    },
+    "hf_anwaarma_spam": {
+      "test_samples": 949,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.8376,
+      "f1_score": 0.9116,
+      "confusion_matrix": [
+        [
+          832,
+          0
+        ],
+        [
+          19,
+          98
+        ]
+      ]
+    },
+    "hf_arabic_spam_ham": {
+      "test_samples": 2618,
+      "accuracy": 0.979,
+      "precision": 1.0,
+      "recall": 0.8593,
+      "f1_score": 0.9243,
+      "confusion_matrix": [
+        [
+          2227,
+          0
+        ],
+        [
+          55,
+          336
+        ]
+      ]
+    },
+    "uci_sms_spam_real": {
+      "test_samples": 1029,
+      "accuracy": 0.9815,
+      "precision": 1.0,
+      "recall": 0.8516,
+      "f1_score": 0.9198,
+      "confusion_matrix": [
+        [
+          901,
+          0
+        ],
+        [
+          19,
+          109
+        ]
+      ]
+    }
+  },
+  "scam_category_5class_accuracy": 0.968,
+  "training_seconds": 246.86
+}

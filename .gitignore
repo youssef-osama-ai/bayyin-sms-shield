@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Flutter / Android Build Artifacts
+sms_shield_app/build/
+sms_shield_app/.dart_tool/
+sms_shield_app/.flutter-plugins*
+sms_shield_app/android/.gradle/
+sms_shield_app/android/build/
+sms_shield_app/android/app/build/
+sms_shield_app/android/local.properties
+
+# Cloudflare Workers / Node
+bayyin_worker/node_modules/
+bayyin_worker/.wrangler/
+
+# Avoid duplicate 20MB APK inside web folder (root Bayyin_v1.0.apk is tracked)
+bayyin_web/assets/Bayyin_v1.0.apk
+
+# Old intermediate presentation drafts (Final deliverables are tracked)
+deliverables/Bayyin_AIE241_Studio_Masterpiece.*
+deliverables/Bayyin_Presentation_Dark3D.pptx
+deliverables/Bayyin_Presentation_Cinematic.pptx
+deliverables/Bayyin_Presentation_Ultra.pptx
+deliverables/Bayyin_Presentation_Black.pptx
+deliverables/Bayyin_Presentation_3D_Animated_AIE241.pptx
+deliverables/Bayyin_Presentation_AIE241.pptx
+deliverables/Bayyin_Technical_Report_AIE241.docx
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.log
+~$*
+
+# Unused heavy duplicates in web assets (WebP versions are used in production)
+bayyin_web/assets/bayyin-logo-blue.png
+bayyin_web/assets/bayyin-logo.png
+bayyin_web/assets/hero-backdrop.jpg
+bayyin_web/scene3d.js
