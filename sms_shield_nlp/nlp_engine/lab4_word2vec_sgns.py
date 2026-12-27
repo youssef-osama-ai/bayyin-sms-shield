@@ -268,10 +268,10 @@ class Word2VecSGNSEngine:
         self.epoch_losses: List[float] = []
 
         self.binary_classifier = LogisticRegression(
-            C=2.5, max_iter=1000, class_weight="balanced", random_state=seed
+            C=1.0, max_iter=1000, class_weight="balanced", random_state=seed
         )
         self.category_classifier = LogisticRegression(
-            C=3.0, max_iter=1000, class_weight="balanced", random_state=seed
+            C=2.5, max_iter=1000, class_weight="balanced", random_state=seed
         )
         self.category_centroids: Dict[str, np.ndarray] = {}
         self.is_fitted = False
@@ -553,18 +553,30 @@ class Word2VecSGNSEngine:
         cos_sim = float(np.dot(vec, self.category_centroids.get(best_cat, vec)))
         return best_cat, CATEGORY_LABELS_AR.get(best_cat, "احتيال ونصب عام"), round(cos_sim, 4)
 
+    @staticmethod
+    def _calibrate_prob(raw_prob: float, temperature: float = 1.45) -> float:
+        """Apply smooth temperature calibration to prevent false 0%/100% saturation."""
+        p = min(1.0 - 1e-6, max(1e-6, float(raw_prob)))
+        logit = float(np.log(p / (1.0 - p)))
+        cal = 1.0 / (1.0 + float(np.exp(-logit / temperature)))
+        return round(min(0.99, max(0.01, cal)), 4)
+
     def analyze(self, text: str) -> Dict[str, object]:
         vec = self.encode_sentence(text, allow_fuzzy=True)
-        scam_prob = float(self.binary_classifier.predict_proba([vec])[0, 1])
+        raw_prob = float(self.binary_classifier.predict_proba([vec])[0, 1])
+        scam_prob = self._calibrate_prob(raw_prob, temperature=1.45)
         cat_key, cat_ar, cos_sim = self.predict_scam_category(text)
+        # Do not attach an alarming scam category label when Lab 4 itself classifies the text as safe
+        display_cat_ar = cat_ar if scam_prob >= 0.45 else "سياق لغوي طبيعي (آمن)"
         tokens = self.tokenize(text)
         center_sample = tokens[len(tokens) // 2] if tokens else ""
         ctx_sample = context_words(tokens, len(tokens) // 2, radius=self.window_radius) if tokens else []
         return {
             "lab_source": self.LAB_SOURCE,
-            "embedding_scam_prob": round(scam_prob, 4),
+            "embedding_scam_prob": scam_prob,
+            "embedding_raw_prob": round(raw_prob, 4),
             "predicted_category_key": cat_key,
-            "predicted_category_ar": cat_ar,
+            "predicted_category_ar": display_cat_ar,
             "category_cosine_similarity": cos_sim,
             "vector_dim": self.vector_size,
             "context_window_sample": {"center": center_sample, "context": ctx_sample},

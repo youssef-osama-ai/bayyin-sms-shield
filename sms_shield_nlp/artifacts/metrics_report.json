@@ -1,222 +1,222 @@
 {
-  "dataset_total": 83158,
-  "train_size": 66526,
-  "test_size": 16632,
+  "dataset_total": 96057,
+  "train_size": 76845,
+  "test_size": 19212,
   "sources": {
-    "egyptian_corpus": 60175,
+    "egyptian_corpus": 73074,
     "hf_arabic_spam_ham": 12955,
     "uci_sms_spam_real": 5147,
     "hf_anwaarma_spam": 4881
   },
   "vocab_sizes": {
-    "lab3_bow_vocab": 20059,
+    "lab3_bow_vocab": 20614,
     "lab3_word_ngrams": 35000,
     "lab3_char_ngrams": 45000,
-    "lab4_word2vec_vocab": 8868
+    "lab4_word2vec_vocab": 9071
   },
   "lab_diagnostics": {
-    "lab3_bow_sparsity": 0.999235,
-    "lab3_tfidf_word_sparsity": 0.999206,
+    "lab3_bow_sparsity": 0.999222,
+    "lab3_tfidf_word_sparsity": 0.99916,
     "lab3_manual_tfidf_verified": true,
     "lab3_top_cooccurrence_pairs": [
       {
         "w1": "علي",
         "w2": "ادخل",
-        "count": 409
+        "count": 357
       },
       {
-        "w1": "الرقم",
-        "w2": "السري",
-        "count": 285
-      },
-      {
-        "w1": "علي",
-        "w2": "رقم",
-        "count": 259
+        "w1": "كاش",
+        "w2": "فودافون",
+        "count": 340
       },
       {
         "w1": "من",
         "w2": "بنك",
-        "count": 249
+        "count": 274
       },
       {
-        "w1": "علي",
-        "w2": "جنيه",
-        "count": 237
-      },
-      {
-        "w1": "علي",
-        "w2": "الرابط",
-        "count": 237
-      },
-      {
-        "w1": "ادخل",
-        "w2": "او",
-        "count": 229
+        "w1": "الرقم",
+        "w2": "السري",
+        "count": 255
       },
       {
         "w1": "علي",
         "w2": "كاش",
-        "count": 211
+        "count": 239
       },
       {
         "w1": "علي",
-        "w2": "السري",
-        "count": 170
+        "w2": "جنيه",
+        "count": 234
       },
       {
-        "w1": "عبر",
-        "w2": "الرابط",
-        "count": 166
+        "w1": "علي",
+        "w2": "رقم",
+        "count": 215
+      },
+      {
+        "w1": "جنيه",
+        "w2": "فودافون",
+        "count": 205
+      },
+      {
+        "w1": "او",
+        "w2": "ادخل",
+        "count": 191
+      },
+      {
+        "w1": "جنيه",
+        "w2": "من",
+        "count": 170
       }
     ],
     "lab4_sgns_epoch_losses": [
-      1.7335,
-      1.0565,
-      0.9769,
-      0.9038,
-      0.876,
-      0.8336,
-      0.8049,
-      0.7906
+      1.557,
+      0.9809,
+      0.8882,
+      0.8541,
+      0.8114,
+      0.7804,
+      0.7532,
+      0.7346
     ]
   },
   "benchmark_comparison": {
     "Lab_2_Regex_Only": {
-      "accuracy": 0.9149,
-      "precision": 0.9982,
-      "recall": 0.8356,
-      "f1_score": 0.9097,
+      "accuracy": 0.9222,
+      "precision": 0.972,
+      "recall": 0.8669,
+      "f1_score": 0.9165,
       "confusion_matrix": [
         [
-          8083,
-          13
+          9514,
+          236
         ],
         [
-          1403,
-          7133
+          1259,
+          8203
         ]
       ]
     },
     "Lab_3_TFIDF_NGrams_Only": {
-      "accuracy": 0.9957,
+      "accuracy": 0.997,
       "precision": 1.0,
-      "recall": 0.9916,
-      "f1_score": 0.9958,
+      "recall": 0.994,
+      "f1_score": 0.997,
       "confusion_matrix": [
         [
-          8096,
+          9750,
           0
         ],
         [
-          72,
-          8464
+          57,
+          9405
         ]
       ]
     },
     "Lab_4_Word2Vec_SGNS_Only": {
-      "accuracy": 0.9872,
-      "precision": 0.9902,
-      "recall": 0.9848,
-      "f1_score": 0.9875,
+      "accuracy": 0.9871,
+      "precision": 0.9903,
+      "recall": 0.9834,
+      "f1_score": 0.9868,
       "confusion_matrix": [
         [
-          8013,
-          83
+          9659,
+          91
         ],
         [
-          130,
-          8406
+          157,
+          9305
         ]
       ]
     },
     "Full_4_Lab_Hybrid_Engine": {
-      "accuracy": 0.9944,
+      "accuracy": 0.9953,
       "precision": 1.0,
-      "recall": 0.9891,
-      "f1_score": 0.9945,
+      "recall": 0.9904,
+      "f1_score": 0.9952,
       "confusion_matrix": [
         [
-          8096,
+          9750,
           0
         ],
         [
-          93,
-          8443
+          91,
+          9371
         ]
       ]
     }
   },
   "per_source_test_performance": {
     "egyptian_corpus": {
-      "test_samples": 12036,
+      "test_samples": 14616,
       "accuracy": 1.0,
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
       "confusion_matrix": [
         [
-          4136,
+          5790,
           0
         ],
         [
           0,
-          7900
+          8826
         ]
       ]
     },
     "hf_anwaarma_spam": {
-      "test_samples": 949,
-      "accuracy": 0.98,
+      "test_samples": 979,
+      "accuracy": 0.9714,
       "precision": 1.0,
-      "recall": 0.8376,
-      "f1_score": 0.9116,
+      "recall": 0.7705,
+      "f1_score": 0.8704,
       "confusion_matrix": [
         [
-          832,
+          857,
           0
         ],
         [
-          19,
-          98
+          28,
+          94
         ]
       ]
     },
     "hf_arabic_spam_ham": {
-      "test_samples": 2618,
-      "accuracy": 0.979,
+      "test_samples": 2588,
+      "accuracy": 0.9818,
       "precision": 1.0,
-      "recall": 0.8593,
-      "f1_score": 0.9243,
+      "recall": 0.8782,
+      "f1_score": 0.9352,
       "confusion_matrix": [
         [
-          2227,
+          2202,
           0
         ],
         [
-          55,
-          336
+          47,
+          339
         ]
       ]
     },
     "uci_sms_spam_real": {
       "test_samples": 1029,
-      "accuracy": 0.9815,
+      "accuracy": 0.9845,
       "precision": 1.0,
-      "recall": 0.8516,
-      "f1_score": 0.9198,
+      "recall": 0.875,
+      "f1_score": 0.9333,
       "confusion_matrix": [
         [
           901,
           0
         ],
         [
-          19,
-          109
+          16,
+          112
         ]
       ]
     }
   },
-  "scam_category_5class_accuracy": 0.968,
-  "training_seconds": 246.86
+  "scam_category_5class_accuracy": 0.84,
+  "training_seconds": 529.65
 }

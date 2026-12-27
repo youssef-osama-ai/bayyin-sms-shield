@@ -43,6 +43,34 @@ from .lab2_regex_shield import normalize_arabic_text
 
 
 LAB3_TOKEN_PATTERN = r"(?u)\b[\u0600-\u06FFa-zA-Z0-9_]{2,}\b"
+
+# Arabic/English function words & generic noise excluded from human-facing X-Ray explanations
+# (NOTE: the classifier itself still uses all TF-IDF features; this filter only guarantees
+#  that displayed explanations highlight genuinely meaningful phrases like "تم اختيار",
+#  "الرقم القومي", "الفوز بجائزه" instead of weak tokens like "من", "قبل", "ولو", "50"!)
+EXPLAIN_STOPWORDS = {
+    "من", "في", "علي", "على", "الي", "إلى", "عن", "مع", "هذا", "هذه", "قبل", "بعد",
+    "خلال", "لو", "ولو", "ان", "إن", "او", "أو", "يا", "اللي", "كان", "هو", "هي",
+    "تم", "فقط", "اي", "أي", "كل", "ما", "لا", "لم", "لن", "قد", "حتي", "حتى",
+    "التي", "الذي", "لك", "بها", "فيها", "عليها", "منها", "عندك", "عند", "غير",
+    "خدمه", "العرض", "التالي", "ملحوظه", "تواصل", "بكل", "الخاص", "بك", "لكل",
+    "يرجي", "يرجى", "التواصل", "اشعار", "إشعار", "ارسال", "إرسال", "البيانات", "حسابك", "الرسايل", "الرسائل", "منك", "الرقم",
+    "مساء", "الخير", "بس", "el", "mn", "or", "to", "will", "be", "on", "at", "in", "of", "is", "it",
+    "the", "and", "for", "with", "your", "from", "this", "that", "you", "are",
+}
+
+
+def _is_meaningful_explanation_ngram(term: str) -> bool:
+    t = term.strip().lower()
+    if not t or t in EXPLAIN_STOPWORDS:
+        return False
+    if re.fullmatch(r"\d+", t):
+        return False
+    parts = t.split()
+    # Reject bigrams where ALL parts are stopwords or pure numbers
+    if all(p in EXPLAIN_STOPWORDS or re.fullmatch(r"\d+", p) for p in parts):
+        return False
+    return True
 LAB3_TOKEN_RE = re.compile(r"[\u0600-\u06FFa-zA-Z0-9_]{2,}")
 
 
@@ -309,7 +337,7 @@ class TfidfNGramClassifier:
         )
 
     def explain_top_ngrams(self, text: str, top_k: int = 5) -> List[Tuple[str, float]]:
-        """Return the top contributing word N-grams pushing this SMS toward SCAM."""
+        """Return the top meaningful contributing word N-grams pushing this SMS toward SCAM."""
         if not self.is_fitted:
             return []
         norm = normalize_arabic_text(text)
@@ -319,21 +347,43 @@ class TfidfNGramClassifier:
         nonzero_idx = X_word.nonzero()[1]
         contributions = []
         for idx in nonzero_idx:
-            score = float(X_word[0, idx] * coefs[idx])
-            if score > 0.05:
-                contributions.append((str(word_names[idx]), round(score, 4)))
-        contributions.sort(key=lambda x: x[1], reverse=True)
-        return contributions[:top_k]
+            term = str(word_names[idx])
+            if not _is_meaningful_explanation_ngram(term):
+                continue
+            raw_score = float(X_word[0, idx] * coefs[idx])
+            if raw_score > 0.08:
+                # Prioritize descriptive multi-word phrases (bigrams) over isolated unigrams
+                display_priority = raw_score * (1.65 if " " in term else 1.0)
+                contributions.append((term, round(raw_score, 4), display_priority))
+        contributions.sort(key=lambda x: x[2], reverse=True)
+        return [(w, s) for w, s, _ in contributions[:top_k]]
+
+    @staticmethod
+    def _calibrate_prob(raw_prob: float, temperature: float = 1.30) -> float:
+        """Apply mild temperature scaling so displayed probabilities never saturate falsely at 100%."""
+        p = min(1.0 - 1e-6, max(1e-6, float(raw_prob)))
+        logit = float(np.log(p / (1.0 - p)))
+        cal = 1.0 / (1.0 + float(np.exp(-logit / temperature)))
+        return round(min(0.99, max(0.01, cal)), 4)
 
     def analyze(self, text: str, numeric_features: Dict[str, float]) -> Dict[str, object]:
-        prob_fused = float(self.predict_proba_batch([text], [numeric_features], text_only=False)[0])
-        prob_text_only = float(self.predict_proba_batch([text], [numeric_features], text_only=True)[0])
-        top_ngrams = self.explain_top_ngrams(text, top_k=5)
+        raw_fused = float(self.predict_proba_batch([text], [numeric_features], text_only=False)[0])
+        raw_text_only = float(self.predict_proba_batch([text], [numeric_features], text_only=True)[0])
+        cal_fused = self._calibrate_prob(raw_fused, temperature=1.30)
+        prob_text_only = self._calibrate_prob(raw_text_only, temperature=1.30)
+        # Prevent missing-URL numeric zeros from suppressing genuine high-confidence text scam evidence
+        if numeric_features.get("scam_rule_count", 0.0) >= 1.0:
+            prob_fused = round(max(cal_fused, min(0.99, prob_text_only * 0.96)), 4)
+        else:
+            prob_fused = cal_fused
+        # Never show "suspicious n-grams" when the classifier itself considers the message SAFE!
+        top_ngrams = self.explain_top_ngrams(text, top_k=5) if prob_fused >= 0.35 else []
         sim_scam, sim_safe = self.centroid_cosine_scores(text)
         return {
             "lab_source": self.LAB_SOURCE,
-            "tfidf_scam_prob": round(prob_fused, 4),
-            "tfidf_text_only_prob": round(prob_text_only, 4),
+            "tfidf_scam_prob": prob_fused,
+            "tfidf_raw_prob": round(raw_fused, 4),
+            "tfidf_text_only_prob": prob_text_only,
             "scam_centroid_cosine": sim_scam,
             "safe_centroid_cosine": sim_safe,
             "bow_sparsity": self.bow_sparsity,

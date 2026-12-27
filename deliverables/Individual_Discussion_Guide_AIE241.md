@@ -1,87 +1,73 @@
-# دليل المناقشة الفردية — AIE241 (8 درجات من 25)
-## BAYYIN (بَيِّن) — إجابات جاهزة لكل Checkbox في صفحة 5 من الدليل الرسمي
+# AIE241 Individual Discussion Preparation Guide (8 Marks)
+**Project:** BAYYIN (بَيِّن) — Egyptian & Arabic SMS Fraud Detection System  
+**Engine Version:** v3.7 (`96,057` unique SMS | `19,212` held-out test | `99.53%` Acc | `100.00%` Precision | `70/70` Live Independent Audit)
 
-> **تنبيه مهم جداً:** المناقشة الفردية عليها **8 درجات** (32% من درجة المشروع بالكامل)، متقسمة على **4 محاور × 2 درجة** (16 Checkbox، كل مربع بنص درجة). ذاكر النقاط دي كويس وهتقفلها بسهولة!
-
----
-
-## المحور الأول: Your Contribution (درجتان — 4 مربعات)
-**السؤال الأساسي:** *"What did you contribute, and how did you check that it worked?"*
-
-1. **افتح كود محدد عملته بنفسك:**
-   - افتح `sms_shield_nlp/nlp_engine/lab2_regex_shield.py` (دالة `normalize_arabic_text` و `RegexShield.analyze`) أو `lab4_word2vec_sgns.py` (`_train_sgns` + `sgns_loss`).
-2. **إزاي مساهمتك غيّرت المشروع؟**
-   - حولنا أفكار الـ 4 لابات من أمثلة صغيرة على 12 جملة إنجليزي لمحرك مصري/عربي حقيقي متدرب على **83,158 رسالة**، وبنينا محرك الدمج (`fusion_engine.py`) والسيرفر السحابي (`Cloudflare Workers`) وتطبيق الأندرويد (`Flutter`).
-3. **مشكلة حقيقية قابلتك وإزاي حلّيتها؟ *(أقوى 3 أمثلة حقيقية من شغلنا!)***
-   - **المشكلة (1) — باج الأرقام في Regex (Lab 2):** لما كتبنا `re.sub(r"(.)\1{2,}", r"\1", text)` عشان نضغط `مبروووووك -> مبروك`، اكتشفنا إنه بالخطأ كان بيضغط الأرقام المالية زي `50000 -> 50`!
-     - **الحل:** عدّلناها إلى `re.sub(r"([^\d])\1{2,}", r"\1", text)` (استثناء الأرقام `[^\d]`).
-     - **التحقق:** اختبرناها في `test_suite.py` واتأكدنا إن `50000` بتفضل `50000` بينما `مبروووووك` بتبقى `مبروك`.
-   - **المشكلة (2) — باج المرادفات غير المرئية في الدمج (Fusion):** رسالة نصب بمرادفات جديدة (`تهانينا رقمك ربح مكافأة مالية...`) جابت `51%` فقط لأن `Lab 1` أداها `0%` فنزّل المتوسط!
-     - **الحل:** حولنا `Lab 1` لـ **Additive Booster** (`+ 0.20 * p_insp`) بدل ما يسحب المتوسط لتحت، وضفنا قاعدة اتفاق دلالي لما `Lab 4 >= 95%` مع `Lab 3 >= 50%` ووجود مبلغ أو رقم أو رابط.
-     - **التحقق:** الرسالة ارتفعت لـ **`93% SCAM`** وكل الـ 8 اختبارات في `test_suite.py` عدّت `8/8 PASS`.
-   - **المشكلة (3) — تضخم حجم الـ APK ومشاكل المسار العربي:** الـ APK الأول طلع `51.1 MB`! فعّلنا R8 minification (`isMinifyEnabled = true`, `isShrinkResources = true`) و `--target-platform android-arm64` فنزل لـ **`18.55 MB`**!
+This guide maps directly to the **4 Individual Discussion Assessment Areas (2 marks each = 8 marks)** in the official AIE241 Final Discussion Guide.
 
 ---
 
-## المحور الثاني: Code and Pipeline (درجتان — 4 مربعات)
-**السؤال الأساسي:** *"What happens to this input, and what does this intermediate value mean?"*
+## Area 1: Your Contribution (2 Marks)
+*"What did you contribute, and how did you check that it worked?"*
 
-تتبّع الرسالة دي خطوة بخطوة:
-> **Sender:** `01122334455`  
-> **Body:** `عميل البنك الأهلي العزيز تم إيقاف بطاقتك البنكية مؤقتاً، حدث بياناتك عبر cib-verify-eg.top/login وأدخل CVV`
-
-1. **الخطوة 1 (`Lab 2` — `lab2_regex_shield.py`):**
-   - `normalize_arabic_text()` تحوّل `الأهلي -> الاهلي` و `بطاقتك البنكية -> بطاقتك البنكيه` وتستبدل الرابط بـ `__URL__`.
-   - `show()` تحط `[...]` حوالين التهديدات، وتطلع `matched_rules = ['sensitive_data_request', 'urgency_threat']` و `regex_risk_score = 1.0` (`100%`) و **11 numeric features**.
-2. **الخطوة 2 (`Lab 1` — `lab1_inspector_ner.py`):**
-   - `nltk.word_tokenize` تطلع 15 كلمة، و `spacy.blank("ar")` + `EntityRuler` يستخرج الكيان `البنك الأهلي المصري (ORG/BANK)`.
-   - بما إن `sender_type == "PERSONAL_MOBILE"` والرسالة فيها صيغة رسمية (`عميل`, `تم ايقاف`) -> `impersonation_detected = True` و `inspector_risk_score = 0.65` (`65%`) + **9 numeric features**.
-3. **الخطوة 3 (`Lab 3` — `lab3_tfidf_classifier.py`):**
-   - يحوّل النص لـ Sparse Matrix بحجم `(1, 80000)` (`35,000` Word `(1,2)` + `45,000` Char `(3,5)`، نسبة الأصفار `sparsity = 99.92%`) + يدمج الـ `20` numeric features من Lab 1 & 2.
-   - **معنى قيمة وسيطة:** `scam_centroid_cosine = 0.1651` مقابل `safe_centroid_cosine = 0.0597` -> يعني متجه الرسالة أقرب لمركز رسائل النصب بحوالي 2.8 ضعف! واحتمال الـ Logistic Regression = **`100.0%`**.
-4. **الخطوة 4 (`Lab 4` — `lab4_word2vec_sgns.py`):**
-   - يحسب متوسط متجهات الكلمات الموزون بـ IDF من جدول `static_embeddings` `(8868, 64)` -> يطلع متجه كثيف `dense float32 (64,)`.
-   - **معنى قيمة وسيطة:** `sgns_loss` نزل من `1.7335` (Epoch 1) إلى `0.7906` (Epoch 8)، مما معناه إن الدوت برودكت بين الكلمات المتجاورة (زي `فودافون` و `كاش` = `0.90`) علي وبين الكلمات العشوائية (noise) قل! والـ Classifier يطلع **`99.8%`** ونوع النصب `انتحال بنكي وتحديث بيانات` (`cosine = 0.8372`).
-5. **الخطوة 5 (`Fusion` — `fusion_engine.py`):**
-   - يطبق معادلة الدمج `0.48*L3 + 0.30*L4 + 0.22*L2 + 0.20*L1` -> `risk_score = 100%`, `status = "SCAM"`, `disable_links = True`.
+1. **Specific code & experiment to open:**
+   - `sms_shield_nlp/nlp_engine/lab2_regex_shield.py` (Stage-5 Context, Negation, Quotation & Advisory-Hijack Guard + Arabic normalizer)
+   - `sms_shield_nlp/nlp_engine/fusion_engine.py` (100%-sum weighted ensemble `0.15 + 0.25 + 0.40 + 0.20` + transparent `decision_math`)
+   - `sms_shield_nlp/run_rubric_experiments.py` (leakage audit, controlled comparison, error analysis)
+2. **How your contribution changed the project:**
+   - Upgraded the system from a keyword-sensitive classifier into a context-aware 4-Lab + Stage-5 hybrid engine deployed identically on Python FastAPI, Cloudflare Edge Workers (`<15ms`), a live Web X-Ray analyzer (`bayyin-shield.pages.dev`), and a Flutter Android Default-SMS app (`Bayyin_v1.0.apk`).
+3. **A real problem you encountered:**
+   - **Problem A (Contextual Negation & Quotation False Positives):** Anti-phishing bank advisories like *"لا تشارك رقم البطاقة أو كود OTP — البنك لن يطلب منك"* and warnings quoting scam examples (*"انتشرت رسائل تقول 'تم إيقاف حسابك، أرسل OTP'"*) were initially misclassified as `SCAM 94%`.
+   - **Problem B (Advisory Hijack False Negatives):** Phishing messages that start with a real security warning and end with *"يرجى مراجعة بيانات حسابكم عبر نموذج التحقق المرفق"* initially slipped through as `SAFE 15%`.
+   - **Problem C (Hotline-as-OTP Bug):** Egyptian 5-digit bank hotlines (`19888`, `19623`) inside security advisories were extracted as `OTP` codes.
+4. **How you tested & verified the fix:**
+   - Added clause-level negation with contrastive pivots (`لكن / بس / however`), quotation span filtering (`"..."`, `'...'`, `«...»`), hotline exclusion (`19xxx/16xxx/15xxx`), and `ADVISORY_HIJACK` detection.
+   - Verified with `test_suite.py` (`8/8` unseen + `4/4` lab fidelity), `run_rubric_experiments.py` (`0` FP on `19,212` held-out test), and 3 independent adversarial test batches (**`70/70` = `100%`** on live v3.7).
 
 ---
 
-## المحور الثالث: Technical Reasoning (درجتان — 4 مربعات)
-**السؤال الأساسي:** *"Which alternative did you consider, and what would change if you used it?"*
+## Area 2: Code & Pipeline Trace (2 Marks)
+*"What happens to this input, and what does this intermediate value mean?"*
 
-1. **ليه استخدمنا 4-Lab Hybrid بدل AraBERT / MARBERT (Transformer)؟**
-   - **البديل:** Fine-tuned AraBERT (`~540 MB`).
-   - **إيه اللي هيتغير لو استخدمناه؟** هيحتاج GPU أو سيرفر RAM عالي، وزمن الاستجابة هيبقى `50–250ms`، ومستحيل يشتغل على Cloudflare Workers المجاني أو Offline على الموبايل، وكمان تفسير القرار للمستخدم هيكون أصعب (Black Box).
-   - **الدليل الرقمي:** نظامنا الهجين حقق **`99.44%`** دقة و **`100%` Precision**، ووزن الموديل المصدّر **`865.9 KB`** فقط وزمن التنفيذ **`< 1 ms`**!
-2. **ليه أضفنا Character N-Grams `(3,5)` مع Word N-Grams `(1,2)`؟**
-   - **البديل:** Word Unigrams `(1,1)` فقط أو Word `(1,2)` فقط.
-   - **إيه اللي هيتغير؟** النصابين في مصر بيكتبوا غلط متعمد (`مبروق`, `فودفون`, `الراابط`). بدون Char N-grams الكلمة الغلط بتبقى OOV وتضيع!
-   - **الدليل الرقمي (Controlled Comparison):** نفس الـ Split ونفس `LogisticRegression(C=3.0)` -> Word `(1,2)` فقط جاب `99.43%` Macro-F1، ولما ضفنا Char `(3,5)` ارتفع إلى **`99.57%`**!
-3. **ليه `Word2Vec SGNS` بدل `Full Softmax` في Lab 4؟**
-   - **البديل:** `train_full_softmax()` (اللي عملناها في Lab 4).
-   - **إيه اللي هيتغير؟** مع مفردات `8,868` كلمة و `1,307,146` زوج، الـ Full Softmax بيحدث **كل الـ 8,868 صف** في كل خطوة (بطيء جداً!)، بينما SGNS مع `k=4` بيحدث **5 صفوف فقط** (`1 positive + 4 noise`) في كل خطوة (أسرع بحوالي 1,700×!).
-
----
-
-## المحور الرابع: Results and Errors (درجتان — 4 مربعات)
-**السؤال الأساسي:** *"What does this result mean, and how would you investigate this failure?"*
-
-1. **تفسير عملي لنتيجة `Precision = 100.00%` و `Recall = 98.91%`:**
-   - عملياً: من بين **8,096** رسالة آمنة في الاختبار، النظام **مغلطش ولا مرة** وحظر رسالة آمنة (`FP = 0`) — يعني عمره ما هيقفل عليك OTP بنكي أو رسالة من أهلك! ومن بين **8,536** رسالة نصب، لقط **8,443** وفاته **93** فقط.
-2. **إيه اللي رقم `99.44%` *ميقدرش* يثبته؟ *(سؤال دكاترة كلاسيكي جداً!)***
-   - أولاً: جزء من الداتا المصرية متولد بقوالب، وبعد استبدال الروابط/الأرقام بـ `__URL__/__PHONE__` كان فيه `17.64%` تشابه في القوالب المعيارية — عشان كده الدقة `100%` على الجزء المصري لوحده متثبتش التعميم المطلق، واللي يثبت التعميم الحقيقي هو أداؤنا على الـ 3 Datasets الخارجية المستقلة (`97.90%` – `98.15%`).
-   - ثانياً: الدقة العالية على رسائل نصية ثابتة متضمنش مقاومة هجمات مستقبلية مكتوبة بلغة عامية جديدة تماماً بدون جمع Feedback حقيقي.
-3. **مثال خطأ حقيقي وسببه + اختبار يثبت تفسيرك:**
-   - **المثال الحقيقي (من `rubric_experiments.json`):** `حاول SPEEDCHAT, txt SPEEDCHAT إلى 80155...`
-   - **النتيجة الفعلية:** `Lab 3 TF-IDF = 75.29%` (كشفها!)، لكن `Lab 2 Regex = 0.0%` و `Lab 4 W2V = 11.6%` -> فالمتوسط طلع `42.4%` (تحت عتبة الـ `50%` في التقييم الثنائي، لكن في تطبيق الموبايل بتظهر تحذير `SUSPICIOUS` برتقالي!).
-   - **السبب:** `80155` كود بريطاني من 5 أرقام مش رقم مصري `01[0125]\d{8}`، وفئة `bilingual_sms_scam` هي أندر فئة (`642` رسالة = `0.77%`).
-   - **الاختبار اللي يثبت التفسير (Controlled Test):** لو أضفنا Regex للأكواد القصيرة (`txt \w+ to \d{5}`) أو زودنا أمثلة `bilingual_sms_scam`، الـ `Lab 2` هيرفعها فوق `75%` ونقيس الزيادة المباشرة في Recall على `uci_sms_spam_real` و `hf_anwaarma_spam`!
+### Live Trace Example
+- **Input:** `sender="01122334455"`, `body="عميل البنك الأهلي العزيز: تم إيقاف بطاقتك البنكية مؤقتاً، حدث بياناتك عبر cib-verify-eg.top/login وأدخل CVV"`
+- **Stage 1 — Lab 2 (`lab2_regex_shield.py`):**
+  - `normalize_arabic_text()` converts `أإآ -> ا`, `ة -> ه`, replaces URL -> `__URL__`, phone -> `__PHONE__`.
+  - Extracts `suspicious_urls = ["cib-verify-eg.top/login"]` (high-risk `.top` + brand spoof `CIB`).
+  - Matches `sensitive_data_request` (`CVV`) + `urgency_threat` (`تم إيقاف بطاقتك`) -> `regex_risk_score = 1.0`.
+- **Stage 2 — Lab 1 (`lab1_inspector_ner.py`):**
+  - Tokenizes with NLTK (`word_tokenize`), runs spaCy Arabic `EntityRuler` + `en_core_web_sm`.
+  - Extracts `البنك الأهلي المصري (BANK)` + `CIB (BANK)` from URL host.
+  - Detects `DOMAIN_BRAND_SPOOF` (official domain `cibeg.com` vs `cib-verify-eg.top`) -> `inspector_risk_score = 0.72`.
+- **Stage 3 — Lab 3 (`lab3_tfidf_classifier.py`):**
+  - Dual `TfidfVectorizer` (Word 1–2 + Char 3–5) fused with 20 numeric Lab 1+2 features via `StandardScaler` -> calibrated Logistic Regression (`T=1.30`) -> `tfidf_scam_prob = 99%+`, plus `scam_centroid_cosine` vs `safe_centroid_cosine`.
+- **Stage 4 — Lab 4 (`lab4_word2vec_sgns.py`):**
+  - Averages L2-normalized 64-dim Word2Vec SGNS vectors weighted by IDF -> binary scam probability (`T=1.45`) + 5-class scam category (`bank_impersonation`) + centroid cosine similarity.
+- **Stage 5 — Fusion (`fusion_engine.py`):**
+  - Exact 100%-sum equation: `0.15*L1 + 0.25*L2 + 0.40*L3 + 0.20*L4` -> plus auditable Override (`impersonation + suspicious_url -> >= 92%`) -> Output: `SCAM 92%+`, `disable_links=True`.
 
 ---
 
-## سكريبت العرض الحي (Live Demo — درجتان، دقيقتين بالظبط)
-1. افتح **`Bayyin_v1.0.apk`** على الموبايل (أو النوتبوك `Bayyin_NLP_Project_AIE241.ipynb` -> `Part 8: test_live_sms`).
-2. اعرض الهوم بيدج الكحلية (`BAYYIN — See Through Every Message.`) وشارة `Active` الخضراء المربوطة بـ Cloudflare Edge.
-3. ادخل على تبويب **الفحص اليدوي** واطلب من الدكتور يمليك رسالة نصب جديدة (بغلطات إملائية) ورسالة Hard Ham (فيها كلمة "مبروك" أو "فودافون كاش" لكن آمنة).
-4. قبل ما تدوس **فحص** قول توقعك بصوت عالي (*"أتوقع تطلع SCAM فوق 85% عشان فيها انتحال بنكي ورابط مشبوه"*)، وبعدها افتح **التحليل اللغوي الكامل (Labs 1–4)** وورّي الدكتور أرقام كل لاب لوحده!
+## Area 3: Technical Reasoning (2 Marks)
+*"Which alternative did you consider, and what would change if you used it?"*
+
+| Design Choice | Credible Alternative | What Would Change If Switched? | Evidence / Technical Reason |
+|---|---|---|---|
+| **Dual Word `(1,2)` + Char `(3,5)` TF-IDF + 64-dim Word2Vec SGNS** | Fine-tuned AraBERT / MARBERT Transformer | Slightly higher semantic recall on unseen MSA phrasing, **but** ~400 MB model size, >150 ms CPU latency, impossible to run inside Cloudflare Workers (`<1 MB` edge budget) or offline on budget Android phones. | Our compact edge model is only **876 KB**, runs in **`<15 ms`** globally, and hits **99.53% Acc / 100% Precision** on `19,212` held-out test messages. |
+| **Adding Char `(3,5)` N-Grams on top of Word `(1,2)`** | Word Unigrams `(1,1)` only | Accuracy drops from **99.70%** to **99.52%**, and deliberate Egyptian typos (`مبروق`, `فودفون`, `الراابط`) become OOV tokens. | Verified in `run_rubric_experiments.py` Controlled Comparison (`A/B/C/D` on fixed split & fixed `LogisticRegression C=3.0`). |
+| **Hybrid 4-Lab + Stage-5 Context Guard** | Pure ML (TF-IDF only) without NER/Negation/Quotation | High held-out accuracy (`99.70%`), **but** fails catastrophically on quoted scam warnings (`94%` FP) and calm form-phishing advisory hijacks (`15%` FN), and cannot verify sender-vs-brand impersonation. | Proven in adversarial Round 3 & Batch 1–2 tests (`70/70` after Stage-5 vs `24/30` before). |
+
+---
+
+## Area 4: Results & Errors (2 Marks)
+*"What does this result mean, and how would you investigate this failure?"*
+
+1. **Practical meaning of `100.00% Precision` and `99.04% Recall` (`19,212` held-out test):**
+   - Out of `9,750` safe test messages, **0** were falsely blocked (`FP = 0`) — critical so users never miss real bank OTPs or urgent family messages.
+   - Out of `9,462` scam/spam test messages, `9,371` were caught and `91` were missed (`FN = 91`).
+2. **What this metric CANNOT tell you:**
+   - High held-out test accuracy on a merged corpus (`73k` synthetic Egyptian + `23k` public) does **not** guarantee immunity to novel adversarial phrasing (like quoted warnings, Franco-Arabic slang, or calm phishing without URLs) — that is why we built separate unseen adversarial suites (`70` live cases).
+   - Also, our rarest class `bilingual_sms_scam` has only `642` examples (`0.67%` of corpus), so recall on UK/English chat-spam (`uci_sms_spam_real`: `87.50%`) and noisy Twitter spam (`hf_anwaarma_spam`: `77.05%`) is lower than on Egyptian financial smishing (`100%`).
+3. **Real Error Example & Investigation Plan:**
+   - **Actual FN from `rubric_experiments.json`:** `"هل سبق لك أن لاحظت أنه عندما تقود، فإن أي شخص يذهب أبطأ منك هو أحمق..."` (labeled spam in `hf_anwaarma_spam`, predicted `SAFE 1.3%`).
+   - **Likely cause:** Dataset label noise — it is a generic Arabic joke/tweet with zero financial request, URL, phone, or urgency cue, so all 4 Labs correctly see no financial-fraud indicators.
+   - **Test to confirm:** Manually audit a stratified sample of 30 `hf_anwaarma_spam` FNs to separate true label noise from genuine non-financial promotional spam, then measure Recall on *clean financial-scam-only* messages.

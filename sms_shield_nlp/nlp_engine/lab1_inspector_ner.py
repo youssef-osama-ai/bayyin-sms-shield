@@ -43,60 +43,115 @@ from .lab2_regex_shield import EGYPTIAN_PHONE_RE, normalize_arabic_text
 
 
 # Arabic/Egyptian Named Entity Lexicon (registered into spaCy's EntityRuler!)
+# Strictly separates E-Wallets ("فودافون كاش") from Telecom Brands ("فودافون مصر")
+# and carries official domains + spoof tokens for independent Domain-vs-Brand Verification.
 OFFICIAL_ENTITIES_LEXICON: Dict[str, Dict[str, object]] = {
     "البنك الأهلي المصري": {
-        "aliases": ["البنك الاهلي", "الاهلي المصري", "nbe", "البنك الاهلى"],
+        "aliases": ["البنك الاهلي", "الاهلي المصري", "الاهلي نت", "nbe", "national bank of egypt", "البنك الاهلى"],
         "official_senders": {"nbe", "alahly", "nbe-eg"},
+        "official_domains": ("nbe.com.eg",),
+        "domain_tokens": ("nbe", "alahly"),
         "entity_type": "BANK",
     },
     "بنك مصر": {
-        "aliases": ["بنك مصر", "banquemisr", "banque misr"],
+        "aliases": ["بنك مصر", "banquemisr", "banque misr", "bm online"],
         "official_senders": {"banquemisr", "bm", "bankmisr"},
+        "official_domains": ("banquemisr.com",),
+        "domain_tokens": ("banquemisr", "misr-bank", "bankmisr"),
         "entity_type": "BANK",
     },
     "البنك التجاري الدولي (CIB)": {
-        "aliases": ["بنك cib", "التجاري الدولي", "cib"],
+        "aliases": ["بنك cib", "التجاري الدولي", "cib mobile", "cib"],
         "official_senders": {"cib", "cib-eg", "cibegypt"},
+        "official_domains": ("cibeg.com",),
+        "domain_tokens": ("cib",),
         "entity_type": "BANK",
     },
     "بنك القاهرة": {
         "aliases": ["بنك القاهره", "banque du caire", "bdc"],
         "official_senders": {"bdc", "banqueducaire"},
+        "official_domains": ("bdc.com.eg",),
+        "domain_tokens": ("banqueducaire", "bdc"),
+        "entity_type": "BANK",
+    },
+    "البنك المركزي المصري": {
+        "aliases": ["البنك المركزي", "central bank of egypt", "cbe"],
+        "official_senders": {"cbe", "cbe-eg"},
+        "official_domains": ("cbe.org.eg",),
+        "domain_tokens": ("cbe", "centralbank"),
         "entity_type": "BANK",
     },
     "بنك QNB": {
         "aliases": ["بنك qnb", "qnb", "قطر الوطني"],
         "official_senders": {"qnb", "qnbalahli"},
+        "official_domains": ("qnb.com.eg", "qnbalahli.com"),
+        "domain_tokens": ("qnb",),
         "entity_type": "BANK",
     },
     "فودافون كاش": {
-        "aliases": ["فودافون كاش", "فودفون كاش", "vodafone cash", "فودافون"],
+        "aliases": ["فودافون كاش", "فودفون كاش", "vodafone cash", "vf cash"],
         "official_senders": {"vodafone", "vfcash", "vf-cash"},
+        "official_domains": ("vodafone.com.eg",),
+        "domain_tokens": ("vodafone", "vfcash"),
         "entity_type": "WALLET",
+    },
+    "فودافون مصر (Vodafone)": {
+        "aliases": ["فودافون مصر", "فودافون", "فودفون", "ana vodafone", "vodafone"],
+        "official_senders": {"vodafone", "vodafone-eg"},
+        "official_domains": ("vodafone.com.eg",),
+        "domain_tokens": ("vodafone",),
+        "entity_type": "TELECOM",
+        "skip_if_present": "فودافون كاش",
     },
     "أورانج كاش": {
         "aliases": ["اورانج كاش", "اورنج كاش", "orange cash"],
         "official_senders": {"orange", "orangecash"},
+        "official_domains": ("orange.eg",),
+        "domain_tokens": ("orange",),
         "entity_type": "WALLET",
+    },
+    "أورانج مصر (Orange)": {
+        "aliases": ["اورانج", "اورنج", "my orange", "orange"],
+        "official_senders": {"orange", "orange-eg"},
+        "official_domains": ("orange.eg",),
+        "domain_tokens": ("orange",),
+        "entity_type": "TELECOM",
+        "skip_if_present": "أورانج كاش",
     },
     "اتصالات كاش": {
         "aliases": ["اتصالات كاش", "etisalat cash", "e& cash"],
         "official_senders": {"etisalat", "e&", "etisalatcash"},
+        "official_domains": ("etisalat.eg", "eand.com.eg"),
+        "domain_tokens": ("etisalat",),
         "entity_type": "WALLET",
+    },
+    "اتصالات مصر (e&)": {
+        "aliases": ["اتصالات مصر", "my etisalat", "etisalat"],
+        "official_senders": {"etisalat", "e&"},
+        "official_domains": ("etisalat.eg", "eand.com.eg"),
+        "domain_tokens": ("etisalat",),
+        "entity_type": "TELECOM",
+        "skip_if_present": "اتصالات كاش",
     },
     "إنستاباي (InstaPay)": {
         "aliases": ["انستاباي", "انستا باي", "instapay"],
         "official_senders": {"instapay"},
+        "official_domains": ("instapay.eg",),
+        "domain_tokens": ("instapay",),
         "entity_type": "WALLET",
     },
     "البريد المصري": {
         "aliases": ["البريد المصري", "هيئه البريد", "egypt post"],
         "official_senders": {"egyptpost", "egpost"},
+        "official_domains": ("egyptpost.org",),
+        "domain_tokens": ("egyptpost", "eg-post"),
         "entity_type": "GOV_DELIVERY",
     },
     "إدارة المرور / خدمات حكومية": {
-        "aliases": ["اداره المرور", "مخالفه مروريه", "شركه الكهرباء"],
+        "aliases": ["اداره المرور", "مخالفه مروريه", "شركه الكهرباء", "وزاره التضامن", "وزاره التموين"],
         "official_senders": {"traffic", "eg-gov", "e-finance"},
+        "official_domains": ("digital.gov.eg",),
+        "domain_tokens": ("traffic", "tamween", "takaful", "eg-gov", "eg-grant"),
         "entity_type": "GOV_DELIVERY",
     },
 }
@@ -106,7 +161,12 @@ SENTENCE_SPLIT_RE = re.compile(r"[.!؟?\n]+")
 
 # Action verbs indicating the sender is pretending to act AS the official entity (not casual friend chat)
 OFFICIAL_VOICE_CUES = re.compile(
-    r"(?:عميل|عزيزي|تنبيه|اشعار|تحذير|تم\s*(?:ايقاف|تعليق|تجميد|استلام|ايداع|خصم|رصد)|يرجي|خدمه\s*العملاء|شحنتك|طردك|محفظتك|بطاقتك|حسابك|مخالفه\s*مروريه)",
+    r"(?:عميل|عزيزي|تنبيه|اشعار|تحذير|تم\s*(?:اختيار\s*رقمك|ايقاف|تعليق|تجميد|استلام|ايداع|خصم|رصد)|سيتم\s*(?:الغاء|ايقاف|تجميد)|يرجي|شحنتك|طردك|محفظتك|بطاقتك|حسابك|مخالفه\s*مروريه|قسم\s*(?:مراجعه|الامان|البطاقات)|اداره\s*الامان|فريق\s*الحمايه|الدعم\s*الفني\s*للبنك)",
+    re.IGNORECASE,
+)
+
+GENERIC_BANK_ROLE_RE = re.compile(
+    r"(?:قسم\s*(?:مراجعه\s*الحسابات|الامان|البطاقات|متابعه\s*العملاء)|اداره\s*الامان\s*البنكي|فريق\s*الحمايه\s*البنكيه|موظف\s*(?:الدعم\s*الفني\s*للبنك|قسم\s*البطاقات)|مراجع\s*الحسابات|خدمه\s*عملاء\s*(?:البنك|المحافظ))",
     re.IGNORECASE,
 )
 
@@ -270,6 +330,7 @@ class InspectorNERResult:
     sender_type: str = "UNKNOWN"  # PERSONAL_MOBILE | OFFICIAL_ALPHANUMERIC | UNKNOWN
     impersonation_detected: bool = False
     impersonated_entity: str = ""
+    impersonation_type: str = "NONE"  # NONE | SENDER_MISMATCH | DOMAIN_BRAND_SPOOF | PERSONAL_SUPPORT_CLAIM
     reasons_ar: List[str] = field(default_factory=list)
     inspector_risk_score: float = 0.0
     numeric_features: Dict[str, float] = field(default_factory=dict)
@@ -296,7 +357,13 @@ class TextInspectorNER:
             return "OFFICIAL_ALPHANUMERIC"
         return "UNKNOWN"
 
-    def analyze(self, body: str, sender: str = "", fast_batch: bool = False) -> InspectorNERResult:
+    def analyze(
+        self,
+        body: str,
+        sender: str = "",
+        fast_batch: bool = False,
+        suspicious_urls: Optional[List[str]] = None,
+    ) -> InspectorNERResult:
         """
         Run full Lab 1 NLP Inspector + Impersonation Detection.
         - `fast_batch=False` (default, used for all API calls & tests): executes full
@@ -385,9 +452,13 @@ class TextInspectorNER:
                 for ent in en_doc.ents
             ]
 
-        # Ensure substring-level Arabic alias recall (e.g., glued prefixes like "بفودافون")
+        # Ensure substring-level Arabic alias recall while strictly skipping broad telecom
+        # brand if the more specific wallet entity (e.g. "فودافون كاش") was already matched.
         for canonical_name, meta in OFFICIAL_ENTITIES_LEXICON.items():
             if canonical_name in seen_orgs:
+                continue
+            parent_wallet = meta.get("skip_if_present")
+            if parent_wallet and parent_wallet in seen_orgs:
                 continue
             for alias in meta["aliases"]:
                 if alias in norm:
@@ -401,27 +472,99 @@ class TextInspectorNER:
                     })
                     break
 
-        # 3. Sender-vs-Entity Impersonation Detection
+        # Also clean duplicate broad telecom entity if spaCy EntityRuler matched both wallet & telecom
+        if "فودافون كاش" in seen_orgs:
+            res.entities = [e for e in res.entities if e["text"] != "فودافون مصر (Vodafone)"]
+            matched_orgs = [(n, m) for n, m in matched_orgs if n != "فودافون مصر (Vodafone)"]
+        if "أورانج كاش" in seen_orgs:
+            res.entities = [e for e in res.entities if e["text"] != "أورانج مصر (Orange)"]
+            matched_orgs = [(n, m) for n, m in matched_orgs if n != "أورانج مصر (Orange)"]
+        if "اتصالات كاش" in seen_orgs:
+            res.entities = [e for e in res.entities if e["text"] != "اتصالات مصر (e&)"]
+            matched_orgs = [(n, m) for n, m in matched_orgs if n != "اتصالات مصر (e&)"]
+
+        # 3. Sender-vs-Entity & Domain-vs-Brand Impersonation Detection
+        #    Strictly distinguishes benign brand mention ("عرض فودافون في التطبيق الرسمي")
+        #    from real impersonation (personal mobile OR fake/spoofed domain).
         risk = 0.0
         uses_official_voice = bool(OFFICIAL_VOICE_CUES.search(norm))
+        susp_urls = suspicious_urls or []
 
-        if matched_orgs and res.sender_type == "PERSONAL_MOBILE" and uses_official_voice:
-            org_name, _ = matched_orgs[0]
-            res.impersonation_detected = True
-            res.impersonated_entity = org_name
-            risk += 0.65
-            res.reasons_ar.append(
-                f"انتحال شخصية: المُرسِل رقم موبايل شخصي ({sender}) لكنه يتحدث بصفة جهة رسمية ({org_name})"
-            )
-        elif matched_orgs and res.sender_type == "OFFICIAL_ALPHANUMERIC":
-            org_name, meta = matched_orgs[0]
-            official_ids = meta["official_senders"]
-            if sender_norm not in official_ids and uses_official_voice:
+        # 3a. Domain-vs-Brand Verification (works even when Sender is empty/UNKNOWN on web!)
+        # 3a-0. Brand extracted from the suspicious URL host itself (e.g. secure-cib.xyz -> CIB)
+        for u in susp_urls:
+            h = re.sub(r"^https?://", "", u.strip(), flags=re.IGNORECASE).split("/", 1)[0].lower()
+            for cname, cmeta in OFFICIAL_ENTITIES_LEXICON.items():
+                if cname in seen_orgs:
+                    continue
+                if any(tok in h for tok in cmeta.get("domain_tokens", ())):
+                    seen_orgs.add(cname)
+                    matched_orgs.append((cname, cmeta))
+                    res.entities.append({
+                        "text": cname,
+                        "label": "ORG",
+                        "meaning": spacy.explain("ORG") or "ORG",
+                        "subtype": str(cmeta["entity_type"]),
+                    })
+
+        if matched_orgs and susp_urls:
+            spoof_done = False
+            for org_name, meta in matched_orgs:
+              if spoof_done:
+                break
+              official_domains = meta.get("official_domains", ())
+              domain_tokens = meta.get("domain_tokens", ())
+              for u in susp_urls:
+                host = re.sub(r"^https?://", "", u.strip(), flags=re.IGNORECASE).split("/", 1)[0].lower()
+                is_official_host = any(host == d or host.endswith("." + d) for d in official_domains)
+                if not is_official_host:
+                    spoofs_brand = any(tok in host for tok in domain_tokens)
+                    if spoofs_brand or uses_official_voice:
+                        res.impersonation_detected = True
+                        res.impersonated_entity = org_name
+                        res.impersonation_type = "DOMAIN_BRAND_SPOOF"
+                        risk += 0.72 if spoofs_brand else 0.52
+                        if spoofs_brand:
+                            official_hint = official_domains[0] if official_domains else "النطاق الرسمي"
+                            res.reasons_ar.append(
+                                f"انتحال جهة رسمية عبر دومين مزيف: الرسالة تستخدم اسم ({org_name}) مع رابط غير رسمي ({host}) لا يتبع النطاق الرسمي ({official_hint})"
+                            )
+                        else:
+                            res.reasons_ar.append(
+                                f"انتحال جهة رسمية: الرسالة تتحدث باسم ({org_name}) وتوجه لرابط خارجي غير موثّق ({host})"
+                            )
+                        spoof_done = True
+                        break
+
+        # 3b. Sender-vs-Entity Verification (Personal mobile / mismatched alphanumeric sender)
+        if not res.impersonation_detected:
+            if matched_orgs and res.sender_type == "PERSONAL_MOBILE" and uses_official_voice:
+                org_name, _ = matched_orgs[0]
                 res.impersonation_detected = True
                 res.impersonated_entity = org_name
-                risk += 0.45
+                res.impersonation_type = "SENDER_MISMATCH"
+                risk += 0.65
                 res.reasons_ar.append(
-                    f"اسم المُرسِل ({sender}) لا يطابق الاسم الرسمي للجهة المذكورة ({org_name})"
+                    f"انتحال شخصية: المُرسِل رقم موبايل شخصي ({sender}) لكنه يتحدث بصفة جهة رسمية ({org_name})"
+                )
+            elif matched_orgs and res.sender_type == "OFFICIAL_ALPHANUMERIC":
+                org_name, meta = matched_orgs[0]
+                sender_ok = any(sender_norm in m2["official_senders"] for _, m2 in matched_orgs)
+                if not sender_ok and uses_official_voice:
+                    res.impersonation_detected = True
+                    res.impersonated_entity = org_name
+                    res.impersonation_type = "SENDER_MISMATCH"
+                    risk += 0.45
+                    res.reasons_ar.append(
+                        f"اسم المُرسِل ({sender}) لا يطابق الاسم الرسمي للجهة المذكورة ({org_name})"
+                    )
+            elif res.sender_type == "PERSONAL_MOBILE" and GENERIC_BANK_ROLE_RE.search(norm):
+                res.impersonation_detected = True
+                res.impersonated_entity = "جهة بنكية / دعم فني"
+                res.impersonation_type = "PERSONAL_SUPPORT_CLAIM"
+                risk += 0.68
+                res.reasons_ar.append(
+                    f"انتحال صفة دعم بنكي: المُرسِل رقم موبايل شخصي ({sender}) يدّعي أنه من قسم مراجعة الحسابات أو الأمان البنكي"
                 )
 
         if res.exclamation_count >= 2:

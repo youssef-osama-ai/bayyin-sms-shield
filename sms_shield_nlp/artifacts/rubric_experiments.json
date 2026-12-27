@@ -1,59 +1,59 @@
 {
   "leakage_check": {
-    "train_unique_exact": 66526,
-    "test_unique_exact": 16632,
+    "train_unique_exact": 76845,
+    "test_unique_exact": 19212,
     "exact_text_overlap": 0,
-    "normalized_text_overlap": 2316,
-    "normalized_overlap_pct": 17.6444
+    "normalized_text_overlap": 2561,
+    "normalized_overlap_pct": 17.0427
   },
   "majority_class_baseline": {
-    "accuracy": 0.5132,
-    "precision": 0.5132,
-    "recall": 1.0,
-    "macro_f1": 0.3392,
-    "scam_f1": 0.6783
+    "accuracy": 0.5075,
+    "precision": 0.0,
+    "recall": 0.0,
+    "macro_f1": 0.3366,
+    "scam_f1": 0.0
   },
   "controlled_comparison": {
     "A_raw_word_unigrams": {
-      "accuracy": 0.9945,
-      "precision": 0.9996,
-      "recall": 0.9896,
-      "macro_f1": 0.9945,
-      "scam_f1": 0.9946
+      "accuracy": 0.9954,
+      "precision": 0.9995,
+      "recall": 0.9911,
+      "macro_f1": 0.9954,
+      "scam_f1": 0.9953
     },
     "B_normalized_word_unigrams": {
-      "accuracy": 0.9946,
-      "precision": 0.9998,
-      "recall": 0.9898,
-      "macro_f1": 0.9946,
-      "scam_f1": 0.9948
+      "accuracy": 0.9952,
+      "precision": 0.9996,
+      "recall": 0.9907,
+      "macro_f1": 0.9952,
+      "scam_f1": 0.9951
     },
     "C_normalized_word_1_2": {
-      "accuracy": 0.9943,
-      "precision": 0.9995,
-      "recall": 0.9895,
-      "macro_f1": 0.9943,
-      "scam_f1": 0.9945
+      "accuracy": 0.9959,
+      "precision": 0.9997,
+      "recall": 0.9921,
+      "macro_f1": 0.9959,
+      "scam_f1": 0.9959
     },
     "D_normalized_word_1_2_plus_char_3_5": {
-      "accuracy": 0.9957,
+      "accuracy": 0.997,
       "precision": 1.0,
-      "recall": 0.9916,
-      "macro_f1": 0.9957,
-      "scam_f1": 0.9958
+      "recall": 0.994,
+      "macro_f1": 0.997,
+      "scam_f1": 0.997
     }
   },
   "category_counts": {
     "safe_arabic_public": 15295,
-    "bank_impersonation": 8500,
-    "fake_prize": 8500,
-    "wallet_fraud": 8500,
-    "phishing_delivery": 7500,
-    "fake_job_investment": 6500,
-    "safe_personal": 5918,
+    "wallet_fraud": 10150,
+    "bank_impersonation": 9788,
+    "safe_hard_ham": 9054,
+    "fake_prize": 8973,
+    "safe_official": 8955,
+    "phishing_delivery": 7865,
+    "fake_job_investment": 7351,
+    "safe_personal": 5938,
     "safe_otp": 5000,
-    "safe_official": 5000,
-    "safe_hard_ham": 4757,
     "safe_bilingual_sms": 4505,
     "arabic_public_spam": 2541,
     "bilingual_sms_scam": 642
@@ -63,103 +63,103 @@
     "count": 642
   },
   "error_analysis": {
-    "total_test_samples": 16632,
-    "false_negatives_count": 93,
+    "total_test_samples": 19212,
+    "false_negatives_count": 91,
     "false_positives_count": 0,
     "fn_by_source": {
-      "hf_arabic_spam_ham": 55,
-      "hf_anwaarma_spam": 19,
-      "uci_sms_spam_real": 19
+      "hf_arabic_spam_ham": 47,
+      "hf_anwaarma_spam": 28,
+      "uci_sms_spam_real": 16
     },
     "sample_false_negatives": [
       {
+        "source": "uci_sms_spam_real",
+        "sender": "SPAM-SMS",
+        "body": "Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07099833605 to re-schedule. Ref:9280114",
+        "p_hybrid": 0.4759,
+        "p_l3_tfidf": 0.8902,
+        "p_l4_w2v": 0.0463,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "هي داي  لقد قلت لك أن تضاجع كتكوتك بيروزا   سكس",
+        "p_hybrid": 0.4456,
+        "p_l3_tfidf": 0.8417,
+        "p_l4_w2v": 0.0282,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "عسل سدر ️",
+        "p_hybrid": 0.2173,
+        "p_l3_tfidf": 0.0521,
+        "p_l4_w2v": 0.6794,
+        "p_l2_regex": 0.0
+      },
+      {
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "مكياج ميكاب ايلاينر ماسكات شعر ازياء عنايه توريال مكياجسهره عنايهبالبشره تسريحات عنايهبالشعر ميكابعيون ميكاب ماسكات ماسك شعر ماسك معارض ازياء سفر مزيلمكياجبنات مشاهير شمال قطر",
+        "p_hybrid": 0.2734,
+        "p_l3_tfidf": 0.5105,
+        "p_l4_w2v": 0.0281,
+        "p_l2_regex": 0.0
+      },
+      {
         "source": "hf_anwaarma_spam",
         "sender": "AR-SPAM",
-        "body": "هل سبق لك أن لاحظت أنه عندما تقود ، فإن أي شخص يذهب أبطأ منك هو أحمق وكل شخص يقود أسرع منك هو مجنون؟",
-        "p_hybrid": 0.0127,
-        "p_l3_tfidf": 0.0188,
-        "p_l4_w2v": 0.0106,
-        "p_l2_regex": 0.0
-      },
-      {
-        "source": "uci_sms_spam_real",
-        "sender": "SPAM-SMS",
-        "body": "SMS. ac sun0819 posts HELLO:\\You seem cool",
-        "p_hybrid": 0.3528,
-        "p_l3_tfidf": 0.6567,
-        "p_l4_w2v": 0.0405,
-        "p_l2_regex": 0.0
-      },
-      {
-        "source": "uci_sms_spam_real",
-        "sender": "SPAM-SMS",
-        "body": "Hi I'm sue. I am 20 years old and work as a lapdancer. I love sex. Text me live - I'm i my bedroom now. text SUE to 89555. By TextOperator G2 1DA 150ppmsg 18+",
-        "p_hybrid": 0.4128,
-        "p_l3_tfidf": 0.7188,
-        "p_l4_w2v": 0.1394,
-        "p_l2_regex": 0.0
-      },
-      {
-        "source": "uci_sms_spam_real",
-        "sender": "SPAM-SMS",
-        "body": "Can U get 2 phone NOW? I wanna chat 2 set up meet Call me NOW on 09096102316 U can cum here 2moro Luv JANE xx Callså£1/minmoremobsEMSPOBox45PO139WA",
-        "p_hybrid": 0.3335,
-        "p_l3_tfidf": 0.598,
-        "p_l4_w2v": 0.0806,
+        "body": "أريد بعض الكعكة! هوبي بعيد، أنا بحاجة إلى رجل حقيقي 2 يرضي لي. Txt WIFE إلى 89938 لا خطوط العمل. (Txt STOP 2 نهاية، txt rec £1.50ea. OTBox 731 LA1 7WS. )",
+        "p_hybrid": 0.4919,
+        "p_l3_tfidf": 0.9188,
+        "p_l4_w2v": 0.0504,
         "p_l2_regex": 0.0
       },
       {
         "source": "hf_anwaarma_spam",
         "sender": "AR-SPAM",
-        "body": "حاول SPEEDCHAT, txt SPEEDCHAT إلى 80155, إذا كنت لا تحب em txt SWAP والحصول على محادثة جديدة!",
-        "p_hybrid": 0.424,
-        "p_l3_tfidf": 0.7529,
-        "p_l4_w2v": 0.1161,
-        "p_l2_regex": 0.0
-      },
-      {
-        "source": "uci_sms_spam_real",
-        "sender": "SPAM-SMS",
-        "body": "Back 2 work 2morro half term over! Can U C me 2nite 4 some sexy passion B4 I have 2 go back? Chat NOW 09099726481 Luv DENA Calls å£1/minMobsmoreLKPOBOX177HP51FL",
-        "p_hybrid": 0.4582,
-        "p_l3_tfidf": 0.8611,
-        "p_l4_w2v": 0.0373,
+        "body": "تحدث مثير!!جعل أصدقاء جدد أو في الحب في العالم أكثر خدمة التعارف النصية خفية.فقط نص VIP إلى 83110 ومشاهدة من يمكنك أن تلتقي.",
+        "p_hybrid": 0.1547,
+        "p_l3_tfidf": 0.2496,
+        "p_l4_w2v": 0.0031,
         "p_l2_regex": 0.0
       },
       {
         "source": "hf_arabic_spam_ham",
         "sender": "AR-SPAM",
-        "body": "تعليم عن بعد دورات اونلاين انجليزي قياس كفايات ستب توفل ايلتس الطائف الطايف صباح الخير مساء الخير معاهد",
-        "p_hybrid": 0.1907,
-        "p_l3_tfidf": 0.2511,
-        "p_l4_w2v": 0.2149,
+        "body": "انحف بطريقه صحيه وأمنه خلال ٢٠ يوم فقط",
+        "p_hybrid": 0.0809,
+        "p_l3_tfidf": 0.1485,
+        "p_l4_w2v": 0.0133,
         "p_l2_regex": 0.0
       },
       {
         "source": "hf_arabic_spam_ham",
         "sender": "AR-SPAM",
-        "body": "الازواج ما كان صعب عليك تخيله سيصبح  حقيقه وانت مستمتع بشعور ولذةبخا و تعرض جسمها لصديقها بعد سفر زوجها و تمحنه لكي  ي",
-        "p_hybrid": 0.4615,
-        "p_l3_tfidf": 0.4515,
-        "p_l4_w2v": 0.8096,
+        "body": "عندما تجرب العربية الوضع الخلفي وتستمتع وفي نفس الوقت تتالم ولكن الشهوة تتفوق على الالم  سكس",
+        "p_hybrid": 0.0796,
+        "p_l3_tfidf": 0.1415,
+        "p_l4_w2v": 0.0215,
         "p_l2_regex": 0.0
       },
       {
         "source": "hf_arabic_spam_ham",
         "sender": "AR-SPAM",
-        "body": "هنا راحتك ️ ️ العلاج الأفضل ️ أهلا وسهلا بكم أصدقائي حياة صحيه سعيدة بانتظاركم ان شاء اله️ ️ مضمون",
-        "p_hybrid": 0.3298,
-        "p_l3_tfidf": 0.5847,
-        "p_l4_w2v": 0.092,
+        "body": "ة لدرجة أننيمعها سعيدة للغاية لأنها كانت الأسرة دهم عشرة وساكنين ب  سكس",
+        "p_hybrid": 0.4847,
+        "p_l3_tfidf": 0.8037,
+        "p_l4_w2v": 0.2386,
         "p_l2_regex": 0.0
       },
       {
-        "source": "uci_sms_spam_real",
-        "sender": "SPAM-SMS",
-        "body": "Sorry I missed your call let's talk when you have the time. I'm on 07090201529",
-        "p_hybrid": 0.0959,
-        "p_l3_tfidf": 0.1709,
-        "p_l4_w2v": 0.0251,
+        "source": "hf_arabic_spam_ham",
+        "sender": "AR-SPAM",
+        "body": "« التجارة» عدم التجاوب مع الإعلانات التي تستغل صور المشاهير لجذب العملاء بغرض التداول عبر نظام «فوركس» •ضرورة التأكد من مصداقية الأوراق الرسمية للجهة المعلنة •الوزارة تشدد على دورها في التصدي لمثل هذه المواقع واتخاذ الإج",
+        "p_hybrid": 0.4934,
+        "p_l3_tfidf": 0.9375,
+        "p_l4_w2v": 0.0212,
         "p_l2_regex": 0.0
       }
     ]
@@ -172,18 +172,60 @@
     "output": {
       "status": "SCAM",
       "ui_badge_color": "RED",
-      "risk_score": 100,
+      "risk_score": 92,
+      "risk_level_ar": "خطورة مرتفعة جداً",
+      "confidence_score": 91,
+      "decision_math": {
+        "weights_sum_pct": 100,
+        "base_weighted_score": 91,
+        "override_delta": 1,
+        "final_risk_score": 92,
+        "override_reason_ar": "قاعدة حماية حرجة (Override): ثبوت انتحال جهة رسمية مع رابط مشبوه أو طلب بيانات يرفع الخطورة إلى 92% كحد أدنى.",
+        "detected_intent": "SCAM_REQUEST",
+        "negation_detected": false,
+        "quoted_scam_detected": false,
+        "advisory_hijack_detected": false
+      },
+      "layer_impacts": {
+        "lab_1_ner": {
+          "score_pct": 52.0,
+          "weight_pct": 15,
+          "risk_points": 7.8
+        },
+        "lab_2_regex": {
+          "score_pct": 100.0,
+          "weight_pct": 25,
+          "risk_points": 25.0
+        },
+        "lab_3_tfidf": {
+          "score_pct": 99.0,
+          "weight_pct": 40,
+          "risk_points": 39.6
+        },
+        "lab_4_w2v": {
+          "score_pct": 93.8,
+          "weight_pct": 20,
+          "risk_points": 18.8
+        }
+      },
+      "layer_contributions": {
+        "lab_1_ner_pct": 7.8,
+        "lab_2_regex_pct": 25.0,
+        "lab_3_tfidf_pct": 39.6,
+        "lab_4_w2v_pct": 18.8
+      },
+      "disagreement_note_ar": null,
       "is_scam": true,
       "disable_links": true,
       "category_key": "bank_impersonation",
       "category_ar": "انتحال بنكي وتحديث بيانات",
       "recommendation_ar": "احذر! لا تضغط على أي رابط ولا تشارك أي بيانات. يُنصح بحظر المُرسِل فوراً.",
       "reasons_ar": [
-        "انتحال شخصية: المُرسِل رقم موبايل شخصي (01122334455) لكنه يتحدث بصفة جهة رسمية (البنك الأهلي المصري)",
-        "طلب بيانات بنكية أو شخصية حساسة (رقم الكارت / CVV / OTP / رقم قومي)",
-        "أسلوب ضغط واستعجال أو تهديد بإيقاف الحساب/البطاقة",
+        "انتحال جهة رسمية: الرسالة تتحدث باسم (البنك الأهلي المصري) وتوجه لرابط خارجي غير موثّق (cib-verify-eg.top)",
+        "طلب بيانات بنكية أو شخصية حساسة (رقم البطاقة / الكارت / CVV / الرقم القومي)",
+        "أسلوب ضغط زمني واستعجال أو تهديد بإيقاف الحساب أو إلغاء المكافأة",
         "يحتوي على رابط مشبوه أو مختصر (cib-verify-eg.top/login)",
-        "تحليل العبارات (TF-IDF N-Grams) رصد أنماط احتيال قوية مثل: (__url__، عبر، عبر __url__)",
+        "تحليل العبارات (TF-IDF N-Grams) رصد أنماط احتيال قوية مثل: (__url__، عبر __url__، __url__ وادخل)",
         "التحليل الدلالي (Word2Vec Embeddings) يطابق أسلوب ومعاني رسائل النصب المصرية"
       ],
       "highlighted_spans": [
@@ -192,6 +234,7 @@
           "start": 25,
           "end": 40,
           "type": "urgency_threat",
+          "label_ar": "استعجال وضغط نفسي",
           "severity": "high"
         },
         {
@@ -199,6 +242,7 @@
           "start": 57,
           "end": 68,
           "type": "urgency_threat",
+          "label_ar": "استعجال وضغط نفسي",
           "severity": "high"
         },
         {
@@ -206,6 +250,7 @@
           "start": 73,
           "end": 96,
           "type": "suspicious_url",
+          "label_ar": "رابط مشبوه / دومين مزيف",
           "severity": "high"
         },
         {
@@ -213,6 +258,7 @@
           "start": 103,
           "end": 106,
           "type": "sensitive_data_request",
+          "label_ar": "طلب بيانات حساسة",
           "severity": "high"
         }
       ],
@@ -223,6 +269,18 @@
         "suspicious_urls": [
           "cib-verify-eg.top/login"
         ],
+        "url_analysis": [
+          {
+            "url": "cib-verify-eg.top/login",
+            "host": "cib-verify-eg.top",
+            "tld": ".top",
+            "is_official": false,
+            "is_suspicious": true,
+            "is_shortener": false,
+            "spoofed_brand": "البنك التجاري الدولي (CIB)",
+            "risk_reason_ar": "دومين ينتحل اسم (البنك التجاري الدولي (CIB)) على نطاق غير رسمي (.top)"
+          }
+        ],
         "phones": [],
         "amounts": [],
         "otp_code": null,
@@ -230,6 +288,12 @@
           {
             "text": "البنك الأهلي المصري",
             "matched_span": "البنك الاهلي",
+            "label": "ORG",
+            "meaning": "Companies, agencies, institutions, etc.",
+            "subtype": "BANK"
+          },
+          {
+            "text": "البنك التجاري الدولي (CIB)",
             "label": "ORG",
             "meaning": "Companies, agencies, institutions, etc.",
             "subtype": "BANK"
@@ -268,17 +332,24 @@
       "labs_breakdown": {
         "lab_1_inspector_ner": {
           "source": "Lab 1 — NLTK Tokenization, Text Stats & spaCy POS/NER",
-          "risk_score": 65.0,
+          "risk_score": 52.0,
           "word_count": 15,
           "unique_word_count": 15,
           "sentence_count": 1,
           "longest_word": "cib-verify-eg.top/login",
           "impersonation_detected": true,
           "impersonated_entity": "البنك الأهلي المصري",
+          "impersonation_type": "DOMAIN_BRAND_SPOOF",
           "entities": [
             {
               "text": "البنك الأهلي المصري",
               "matched_span": "البنك الاهلي",
+              "label": "ORG",
+              "meaning": "Companies, agencies, institutions, etc.",
+              "subtype": "BANK"
+            },
+            {
+              "text": "البنك التجاري الدولي (CIB)",
               "label": "ORG",
               "meaning": "Companies, agencies, institutions, etc.",
               "subtype": "BANK"
@@ -351,24 +422,24 @@
         },
         "lab_3_tfidf_ngrams": {
           "source": "Lab 3 — CountVectorizer, TF-IDF N-Grams, Co-occurrence & Cosine Similarity",
-          "scam_probability": 100.0,
-          "text_only_probability": 98.7,
-          "scam_centroid_cosine": 0.1651,
-          "safe_centroid_cosine": 0.0597,
-          "bow_sparsity": 0.999235,
+          "scam_probability": 99.0,
+          "text_only_probability": 98.1,
+          "scam_centroid_cosine": 0.15,
+          "safe_centroid_cosine": 0.0652,
+          "bow_sparsity": 0.999222,
           "top_suspicious_ngrams": [
             "__url__",
-            "عبر",
             "عبر __url__",
-            "بياناتك",
-            "ايقاف"
+            "__url__ وادخل",
+            "عبر",
+            "بطاقتك البنكيه"
           ]
         },
         "lab_4_word2vec_sgns": {
           "source": "Lab 4 — Static Word Embeddings (Word2Vec SGNS + Context Windows)",
-          "scam_probability": 99.8,
+          "scam_probability": 93.8,
           "semantic_category_ar": "انتحال بنكي وتحديث بيانات",
-          "cosine_similarity": 0.8372,
+          "cosine_similarity": 0.8255,
           "context_window_sample": {
             "center": "البنكيه",
             "context": [
@@ -378,7 +449,7 @@
               "حدث"
             ]
           },
-          "sgns_final_epoch_loss": 0.7906
+          "sgns_final_epoch_loss": 0.7346
         }
       }
     }

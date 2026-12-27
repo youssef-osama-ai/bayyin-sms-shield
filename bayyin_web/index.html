@@ -3,681 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بَيِّن | BAYYIN — اكتشف رسائل النصب والاحتيال قبل أن تقع في الفخ</title>
-  <meta name="description" content="الصق أي رسالة SMS وصلتك للتحليل الفوري عبر محرك بَيِّن اللغوي المصري رباعي الطبقات (AIE241) وكشف النصب والروابط الخطرة في أقل من ثانية." />
-  <link rel="icon" type="image/webp" href="assets/bayyin-logo-blue.webp" />
+  <title>BAYYIN — بَيِّن | احمِ نفسك من الاحتيال بذكاء أكبر</title>
+  <meta name="description" content="أداة متطورة لتحليل الرسائل النصية واكتشاف محاولات الاحتيال البنكي والروابط الضارة باللهجة المصرية والعربية بدقة عالية." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Cpath d='M22 2L40 9V25C40 35.5 32.2 43 22 46C11.8 43 4 35.5 4 25V9L22 2Z' fill='%23111216' stroke='%23C8102E' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=4.1" />
 </head>
-<body class="intro-locked">
+<body>
+  <!-- Inline Phosphor Icon Sprite (loaded from verified frontend-icons-mcp batch) -->
+  <div id="sprite-host" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
 
-  <!-- Verified Single-Family Phosphor Bold + Brand Icons Sprite (width/height 0 so SVG gradients render cleanly in Chrome) -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-    <symbol id="icon-ph-house-bold" viewBox="0 0 256 256"><path fill="currentColor" d="m222.14 105.85l-80-80a20 20 0 0 0-28.28 0l-80 80A19.86 19.86 0 0 0 28 120v96a12 12 0 0 0 12 12h64a12 12 0 0 0 12-12v-52h24v52a12 12 0 0 0 12 12h64a12 12 0 0 0 12-12v-96a19.86 19.86 0 0 0-5.86-14.15M204 204h-40v-52a12 12 0 0 0-12-12h-48a12 12 0 0 0-12 12v52H52v-82.35l76-76l76 76Z"/></symbol>
-    <symbol id="icon-ph-seal-check-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M228.75 100.05c-3.52-3.67-7.15-7.46-8.34-10.33c-1.06-2.56-1.14-7.83-1.21-12.47c-.15-10-.34-22.44-9.18-31.27s-21.27-9-31.27-9.18c-4.64-.07-9.91-.15-12.47-1.21c-2.87-1.19-6.66-4.82-10.33-8.34C148.87 20.46 140.05 12 128 12s-20.87 8.46-27.95 15.25c-3.67 3.52-7.46 7.15-10.33 8.34c-2.56 1.06-7.83 1.14-12.47 1.21c-10 .2-22.44.34-31.25 9.2s-9 21.25-9.2 31.25c-.07 4.64-.15 9.91-1.21 12.47c-1.19 2.87-4.82 6.66-8.34 10.33C20.46 107.13 12 116 12 128s8.46 20.87 15.25 28c3.52 3.67 7.15 7.46 8.34 10.33c1.06 2.56 1.14 7.83 1.21 12.47c.15 10 .34 22.44 9.18 31.27s21.27 9 31.27 9.18c4.64.07 9.91.15 12.47 1.21c2.87 1.19 6.66 4.82 10.33 8.34C107.13 235.54 116 244 128 244s20.87-8.46 27.95-15.25c3.67-3.52 7.46-7.15 10.33-8.34c2.56-1.06 7.83-1.14 12.47-1.21c10-.15 22.44-.34 31.27-9.18s9-21.27 9.18-31.27c.07-4.64.15-9.91 1.21-12.47c1.19-2.87 4.82-6.66 8.34-10.33c6.79-7.08 15.25-15.9 15.25-27.95s-8.46-20.87-15.25-27.95m-17.32 39.29c-4.82 5-10.28 10.72-13.19 17.76c-2.82 6.8-2.93 14.16-3 21.29c-.08 5.36-.19 12.71-2.15 14.66s-9.3 2.07-14.66 2.15c-7.13.11-14.49.22-21.29 3c-7 2.91-12.73 8.37-17.76 13.19c-3.6 3.45-8.98 8.61-11.38 8.61s-7.78-5.16-11.34-8.57c-5-4.82-10.72-10.28-17.76-13.19c-6.8-2.82-14.16-2.93-21.29-3c-5.36-.08-12.71-.19-14.66-2.15s-2.07-9.3-2.15-14.66c-.11-7.13-.22-14.49-3-21.29c-2.91-7-8.37-12.73-13.19-17.76C41.16 135.78 36 130.4 36 128s5.16-7.78 8.57-11.34c4.82-5 10.28-10.72 13.19-17.76c2.82-6.8 2.93-14.16 3-21.29C60.88 72.25 61 64.9 63 63s9.3-2.07 14.66-2.15c7.13-.11 14.49-.22 21.29-3c7-2.91 12.73-8.37 17.76-13.19C120.22 41.16 125.6 36 128 36s7.78 5.16 11.34 8.57c5 4.82 10.72 10.28 17.76 13.19c6.8 2.82 14.16 2.93 21.29 3c5.36.08 12.71.19 14.66 2.15s2.07 9.3 2.15 14.66c.11 7.13.22 14.49 3 21.29c2.91 7 8.37 12.73 13.19 17.76c3.41 3.56 8.57 8.94 8.57 11.34s-5.12 7.82-8.53 11.38m-34.94-43.83a12 12 0 0 1 0 17l-56 56a12 12 0 0 1-17 0l-24-24a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 16.98.03"/></symbol>
-    <symbol id="icon-ph-info-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M108 84a16 16 0 1 1 16 16a16 16 0 0 1-16-16m128 44A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84m-72 36.68V132a20 20 0 0 0-20-20a12 12 0 0 0-4 23.32V168a20 20 0 0 0 20 20a12 12 0 0 0 4-23.32"/></symbol>
-    <symbol id="icon-ph-chart-bar-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M224 196h-4V40a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v36H96a12 12 0 0 0-12 12v36H48a12 12 0 0 0-12 12v60h-4a12 12 0 0 0 0 24h192a12 12 0 0 0 0-24M164 52h32v144h-32Zm-56 48h32v96h-32Zm-48 48h24v48H60Z"/></symbol>
-    <symbol id="icon-ph-question-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M144 180a16 16 0 1 1-16-16a16 16 0 0 1 16 16m92-52A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84m-84-64c-24.26 0-44 17.94-44 40v4a12 12 0 0 0 24 0v-4c0-8.82 9-16 20-16s20 7.18 20 16s-9 16-20 16a12 12 0 0 0-12 12v8a12 12 0 0 0 23.73 2.56C158.31 137.88 172 122.37 172 104c0-22.06-19.74-40-44-40"/></symbol>
-    <symbol id="icon-ph-android-logo-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M180 148a16 16 0 1 1-16-16a16 16 0 0 1 16 16m-88-16a16 16 0 1 0 16 16a16 16 0 0 0-16-16m152 28v24a20 20 0 0 1-20 20H32a20 20 0 0 1-20-20v-22.87a117.35 117.35 0 0 1 33.72-82.44l-22.21-22.2a12 12 0 0 1 17-17L64.3 63.33A114.35 114.35 0 0 1 127.59 44h.41a115.15 115.15 0 0 1 63.89 19.14l23.62-23.63a12 12 0 0 1 17 17l-22 22A115.18 115.18 0 0 1 244 160m-24 0a92 92 0 0 0-92.33-92C77.12 68.18 36 110 36 161.13V180h184Z"/></symbol>
-    <symbol id="icon-ph-shield-check-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M208 36H48a20 20 0 0 0-20 20v56c0 54.29 26.32 87.22 48.4 105.29c23.71 19.39 47.44 26 48.44 26.29a12.1 12.1 0 0 0 6.32 0c1-.28 24.73-6.9 48.44-26.29c22.08-18.07 48.4-51 48.4-105.29V56a20 20 0 0 0-20-20m-4 76c0 35.71-13.09 64.69-38.91 86.15A126.3 126.3 0 0 1 128 219.38a126.1 126.1 0 0 1-37.09-21.23C65.09 176.69 52 147.71 52 112V60h152ZM79.51 144.49a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 17 17l-56 56a12 12 0 0 1-17 0Z"/></symbol>
-    <symbol id="icon-ph-shield-warning-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M116 132V96a12 12 0 0 1 24 0v36a12 12 0 0 1-24 0m12 56a16 16 0 1 0-16-16a16 16 0 0 0 16 16M228 56v56c0 54.29-26.32 87.22-48.4 105.29c-23.71 19.39-47.44 26-48.44 26.29a12.1 12.1 0 0 1-6.32 0c-1-.28-24.73-6.9-48.44-26.29C54.32 199.22 28 166.29 28 112V56a20 20 0 0 1 20-20h160a20 20 0 0 1 20 20m-24 4H52v52c0 35.71 13.09 64.69 38.91 86.15A126.1 126.1 0 0 0 128 219.38a126.3 126.3 0 0 0 37.09-21.23C190.91 176.69 204 147.71 204 112Z"/></symbol>
-    <symbol id="icon-ph-chat-teardrop-text-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M176 108a12 12 0 0 1-12 12H96a12 12 0 0 1 0-24h68a12 12 0 0 1 12 12m-12 28H96a12 12 0 0 0 0 24h68a12 12 0 0 0 0-24m72-12a104.11 104.11 0 0 1-104 104H48a20 20 0 0 1-20-20v-84a104 104 0 0 1 208 0m-24 0a80 80 0 0 0-160 0v80h80a80.09 80.09 0 0 0 80-80"/></symbol>
-    <symbol id="icon-ph-clipboard-text-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M172 164a12 12 0 0 1-12 12H96a12 12 0 0 1 0-24h64a12 12 0 0 1 12 12m-12-52H96a12 12 0 0 0 0 24h64a12 12 0 0 0 0-24m60-64v168a20 20 0 0 1-20 20H56a20 20 0 0 1-20-20V48a20 20 0 0 1 20-20h34.53a51.88 51.88 0 0 1 74.94 0H200a20 20 0 0 1 20 20M100.29 60h55.42a28 28 0 0 0-55.42 0M196 52h-17.41A52 52 0 0 1 180 64v8a12 12 0 0 1-12 12H88a12 12 0 0 1-12-12v-8a52 52 0 0 1 1.41-12H60v160h136Z"/></symbol>
-    <symbol id="icon-ph-magnifying-glass-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M232.49 215.51L185 168a92.12 92.12 0 1 0-17 17l47.53 47.54a12 12 0 0 0 17-17ZM44 112a68 68 0 1 1 68 68a68.07 68.07 0 0 1-68-68"/></symbol>
-    <symbol id="icon-ph-caret-double-left-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M208.49 199.51a12 12 0 0 1-17 17l-80-80a12 12 0 0 1 0-17l80-80a12 12 0 0 1 17 17L137 128ZM57 128l71.52-71.51a12 12 0 0 0-17-17l-80 80a12 12 0 0 0 0 17l80 80a12 12 0 0 0 17-17Z"/></symbol>
-    <symbol id="icon-ph-lightning-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M219.71 117.38a12 12 0 0 0-7.25-8.52l-51.18-20.47l10.59-70.61a12 12 0 0 0-20.64-10l-112 120a12 12 0 0 0 4.31 19.33l51.18 20.47l-10.59 70.64a12 12 0 0 0 20.64 10l112-120a12 12 0 0 0 2.94-10.84M113.6 203.55l6.27-41.77a12 12 0 0 0-7.41-12.92l-43.72-17.49l73.66-78.92l-6.27 41.77a12 12 0 0 0 7.41 12.92l43.72 17.49Z"/></symbol>
-    <symbol id="icon-ph-cloud-check-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M160 36a92.09 92.09 0 0 0-81 48.36A68 68 0 1 0 72 220h88a92 92 0 0 0 0-184m0 160H72a44 44 0 0 1-1.82-88A92 92 0 0 0 68 128a12 12 0 0 0 24 0a68 68 0 1 1 68 68m40.49-92.49a12 12 0 0 1 0 17l-48 48a12 12 0 0 1-17 0l-24-24a12 12 0 1 1 17-17L144 143l39.51-39.52a12 12 0 0 1 16.98.03"/></symbol>
-    <symbol id="icon-ph-fingerprint-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M160 128a224.5 224.5 0 0 1-26.37 105.54a12 12 0 1 1-21.16-11.32A200.3 200.3 0 0 0 136 128a8 8 0 0 0-16 0a12 12 0 0 1-24 0a32 32 0 0 1 64 0m-32-72a12 12 0 1 0 0 24a48.05 48.05 0 0 1 48 48c0 7.62-.36 15.32-1.07 22.87A12 12 0 0 0 185.74 164h1.14a12 12 0 0 0 11.93-10.87c.79-8.3 1.18-16.76 1.18-25.13A72.08 72.08 0 0 0 128 56M96 92.23a12 12 0 0 0-16-17.88A72.1 72.1 0 0 0 56 128a120.1 120.1 0 0 1-15.12 58.37a12 12 0 0 0 21 11.69A144.14 144.14 0 0 0 80 128a48.08 48.08 0 0 1 16-35.77m10.1 64.1a12 12 0 0 0-14.46 8.9a158.6 158.6 0 0 1-18.88 45.86a12 12 0 0 0 20.5 12.48A182.9 182.9 0 0 0 115 170.79a12 12 0 0 0-8.9-14.46m76.73 24.07a12 12 0 0 0-14.64 8.6a242 242 0 0 1-8 24.87a12 12 0 0 0 6.91 15.49a11.8 11.8 0 0 0 4.29.8a12 12 0 0 0 11.21-7.71a260 260 0 0 0 8.79-27.37a12 12 0 0 0-8.56-14.68M128 16A112.12 112.12 0 0 0 16 127.44v.57a79.8 79.8 0 0 1-5 27.82a12 12 0 1 0 22.5 8.35a103.6 103.6 0 0 0 6.5-35.6v-.57a88 88 0 0 1 176-.5v.5a282 282 0 0 1-6.74 61.38a12 12 0 0 0 9.09 14.33a11.8 11.8 0 0 0 2.65.28a12 12 0 0 0 11.7-9.38a306 306 0 0 0 7.3-66.07v-.54A112.13 112.13 0 0 0 128 16"/></symbol>
-    <symbol id="icon-ph-warning-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M240.26 186.1L152.81 34.23a28.74 28.74 0 0 0-49.62 0L15.74 186.1a27.45 27.45 0 0 0 0 27.71A28.31 28.31 0 0 0 40.55 228h174.9a28.31 28.31 0 0 0 24.79-14.19a27.45 27.45 0 0 0 .02-27.71m-20.8 15.7a4.46 4.46 0 0 1-4 2.2H40.55a4.46 4.46 0 0 1-4-2.2a3.56 3.56 0 0 1 0-3.73L124 46.2a4.77 4.77 0 0 1 8 0l87.44 151.87a3.56 3.56 0 0 1 .02 3.73M116 136v-32a12 12 0 0 1 24 0v32a12 12 0 0 1-24 0m28 40a16 16 0 1 1-16-16a16 16 0 0 1 16 16"/></symbol>
-    <symbol id="icon-ph-x-circle-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M168.49 104.49L145 128l23.52 23.51a12 12 0 0 1-17 17L128 145l-23.51 23.52a12 12 0 0 1-17-17L111 128l-23.49-23.51a12 12 0 0 1 17-17L128 111l23.51-23.52a12 12 0 0 1 17 17ZM236 128A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></symbol>
-    <symbol id="icon-ph-check-circle-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M176.49 95.51a12 12 0 0 1 0 17l-56 56a12 12 0 0 1-17 0l-24-24a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 16.98.03M236 128A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></symbol>
-    <symbol id="icon-ph-users-three-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M164.38 181.1a52 52 0 1 0-72.76 0a75.9 75.9 0 0 0-30 28.89a12 12 0 0 0 20.78 12a53 53 0 0 1 91.22 0a12 12 0 1 0 20.78-12a75.9 75.9 0 0 0-30.02-28.89M100 144a28 28 0 1 1 28 28a28 28 0 0 1-28-28m147.21 9.59a12 12 0 0 1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12 12 0 0 1-1.82-22.91a20 20 0 1 0-24.78-28.3a12 12 0 1 1-21-11.6a44 44 0 1 1 73.28 48.35a92.2 92.2 0 0 1 22.85 21.69a12 12 0 0 1-2.39 16.8m-192.28-24c-9.48 2.05-21 10.55-29.33 21.65a12 12 0 0 1-19.19-14.45a92.4 92.4 0 0 1 22.85-21.69a44 44 0 1 1 73.28-48.35a12 12 0 1 1-21 11.6a20 20 0 1 0-24.78 28.3a12 12 0 0 1-1.82 22.91Z"/></symbol>
-    <symbol id="icon-ph-globe-hemisphere-east-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M128 20a108 108 0 1 0 108 108A108.12 108.12 0 0 0 128 20m0 24a83.57 83.57 0 0 1 44 12.48v16L151.79 96l-28.47 3.85l-18.7-12.25a20 20 0 0 0-28.07 5.28l-20.94 31.3a19.9 19.9 0 0 0-3.38 11l-.16 28.69A84 84 0 0 1 128 44M68.41 187.14A20 20 0 0 0 76 171.55l.2-35l18.07-27l16.62 10.88a19.92 19.92 0 0 0 14.14 3.42l31.47-4.26a20 20 0 0 0 12.5-6.8L191.16 87a20.15 20.15 0 0 0 4.39-8.9a83.78 83.78 0 0 1 14.12 69.48l-11.34-10.37a20.08 20.08 0 0 0-21.17-3.71l-30.45 12.66a20.1 20.1 0 0 0-12.11 15.55l-2.39 16.2a20 20 0 0 0 14.71 22.26l16 4.18a83.78 83.78 0 0 1-94.47-17.24Zm116.77 2.32l-1.63-1.63a20.05 20.05 0 0 0-9.08-5.22l-18-4.72l1.53-10.41l26-10.81l16 14.59a84.8 84.8 0 0 1-14.82 18.2"/></symbol>
-    <symbol id="icon-ph-arrow-right-bold" viewBox="0 0 256 256"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></symbol>
-    <symbol id="icon-ph-copy-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M216 28H88a12 12 0 0 0-12 12v36H40a12 12 0 0 0-12 12v128a12 12 0 0 0 12 12h128a12 12 0 0 0 12-12v-36h36a12 12 0 0 0 12-12V40a12 12 0 0 0-12-12m-60 176H52V100h104Zm48-48h-24V88a12 12 0 0 0-12-12h-68V52h104Z"/></symbol>
-    <symbol id="icon-ph-envelope-simple-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></symbol>
-    <symbol id="icon-ph-clock-counter-clockwise-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M140 80v41.21l34.17 20.5a12 12 0 1 1-12.34 20.58l-40-24A12 12 0 0 1 116 128V80a12 12 0 0 1 24 0m-12-52a99.38 99.38 0 0 0-70.76 29.34c-4.69 4.74-9 9.37-13.24 14V64a12 12 0 0 0-24 0v40a12 12 0 0 0 12 12h40a12 12 0 0 0 0-24H57.77c5.23-6 10.6-11.78 16.49-17.74a76 76 0 1 1 1.58 109a12 12 0 0 0-16.48 17.46A100 100 0 1 0 128 28"/></symbol>
-    <symbol id="icon-ph-x-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></symbol>
-    <symbol id="icon-ph-eye-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M251 123.13c-.37-.81-9.13-20.26-28.48-39.61C196.63 57.67 164 44 128 44S59.37 57.67 33.51 83.52C14.16 102.87 5.4 122.32 5 123.13a12.08 12.08 0 0 0 0 9.75c.37.82 9.13 20.26 28.49 39.61C59.37 198.34 92 212 128 212s68.63-13.66 94.48-39.51c19.36-19.35 28.12-38.79 28.49-39.61a12.08 12.08 0 0 0 .03-9.75m-46.06 33C183.47 177.27 157.59 188 128 188s-55.47-10.73-76.91-31.88A130.4 130.4 0 0 1 29.52 128a130.5 130.5 0 0 1 21.57-28.11C72.54 78.73 98.41 68 128 68s55.46 10.73 76.91 31.89A130.4 130.4 0 0 1 226.48 128a130.5 130.5 0 0 1-21.57 28.12ZM128 84a44 44 0 1 0 44 44a44.05 44.05 0 0 0-44-44m0 64a20 20 0 1 1 20-20a20 20 0 0 1-20 20"/></symbol>
-    <symbol id="icon-ph-flag-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M40.14 46.88A12 12 0 0 0 36 56v168a12 12 0 0 0 24 0v-42.28c22.84-17.12 42.1-9.12 70.68 5c16.23 8 34.74 17.2 54.8 17.2c14.72 0 30.28-4.94 46.38-18.88A12 12 0 0 0 236 176V56a12 12 0 0 0-19.86-9.07c-24.71 21.41-44.53 13.31-74.82-1.68c-28.13-13.98-63.15-31.31-101.18 1.63M212 170.26c-22.84 17.13-42.1 9.11-70.68-5C118.16 153.76 90.33 140 60 153.87V61.69c22.84-17.12 42.1-9.12 70.68 5c16.23 8 34.74 17.2 54.8 17.2A63 63 0 0 0 212 78.08Z"/></symbol>
-    <symbol id="icon-ph-thumbs-up-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M237 77.47A28 28 0 0 0 216 68h-52V56a44.05 44.05 0 0 0-44-44a12 12 0 0 0-10.73 6.63L72.58 92H32a20 20 0 0 0-20 20v88a20 20 0 0 0 20 20h172a28 28 0 0 0 27.78-24.53l12-96a28 28 0 0 0-6.78-22M36 116h32v80H36Zm184-19.5l-12 96a4 4 0 0 1-4 3.5H92v-89.17l34.82-69.63A20 20 0 0 1 140 56v24a12 12 0 0 0 12 12h64a4 4 0 0 1 4 4.5"/></symbol>
-    <symbol id="icon-ph-caret-down-bold" viewBox="0 0 256 256"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></symbol>
-    <symbol id="icon-ph-link-break-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M195.8 60.2a28 28 0 0 0-39.51-.09l-11.61 12.17a12 12 0 1 1-17.36-16.56L139 43.43l.2-.2a52 52 0 0 1 73.54 73.54l-.2.2l-12.29 11.71a12 12 0 0 1-16.56-17.36l12.17-11.61a28 28 0 0 0-.06-39.51m-84.48 123.52l-11.61 12.17a28 28 0 0 1-39.6-39.6l12.17-11.61a12 12 0 0 0-16.56-17.36L43.43 139l-.2.2a52 52 0 0 0 73.54 73.54l.2-.2l11.71-12.29a12 12 0 1 0-17.36-16.56ZM216 148h-24a12 12 0 0 0 0 24h24a12 12 0 0 0 0-24M40 108h24a12 12 0 0 0 0-24H40a12 12 0 0 0 0 24m120 72a12 12 0 0 0-12 12v24a12 12 0 0 0 24 0v-24a12 12 0 0 0-12-12M96 76a12 12 0 0 0 12-12V40a12 12 0 0 0-24 0v24a12 12 0 0 0 12 12"/></symbol>
-    <symbol id="icon-ph-wifi-high-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M144 204a16 16 0 1 1-16-16a16 16 0 0 1 16 16m95.61-120.09a176 176 0 0 0-223.22 0a12 12 0 1 0 15.23 18.55a152 152 0 0 1 192.76 0a12 12 0 1 0 15.23-18.55m-32.16 35.73a128 128 0 0 0-158.9 0a12 12 0 0 0 14.9 18.81a104 104 0 0 1 129.1 0a12 12 0 0 0 14.9-18.81m-32.38 35.66a80.05 80.05 0 0 0-94.14 0a12 12 0 0 0 14.14 19.4a56 56 0 0 1 65.86 0a12 12 0 1 0 14.14-19.4"/></symbol>
-    <symbol id="icon-ph-cell-signal-full-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M172 72v128a12 12 0 0 1-24 0V72a12 12 0 0 1 24 0m28-52a12 12 0 0 0-12 12v168a12 12 0 0 0 24 0V32a12 12 0 0 0-12-12m-80 80a12 12 0 0 0-12 12v88a12 12 0 0 0 24 0v-88a12 12 0 0 0-12-12m-40 40a12 12 0 0 0-12 12v48a12 12 0 0 0 24 0v-48a12 12 0 0 0-12-12m-40 40a12 12 0 0 0-12 12v8a12 12 0 0 0 24 0v-8a12 12 0 0 0-12-12"/></symbol>
-    <symbol id="icon-ph-battery-full-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M196 52H28A28 28 0 0 0 0 80v96a28 28 0 0 0 28 28h168a28 28 0 0 0 28-28V80a28 28 0 0 0-28-28m4 124a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V80a4 4 0 0 1 4-4h168a4 4 0 0 1 4 4Zm-16-72v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0m-40 0v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0m-40 0v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0m-40 0v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0m192 0v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0"/></symbol>
-    <symbol id="icon-ph-download-simple-bold" viewBox="0 0 256 256"><path fill="currentColor" d="M228 144v64a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12v-64a12 12 0 0 1 24 0v52h152v-52a12 12 0 0 1 24 0m-108.49 8.49a12 12 0 0 0 17 0l40-40a12 12 0 0 0-17-17L140 115V32a12 12 0 0 0-24 0v83L96.49 95.51a12 12 0 0 0-17 17Z"/></symbol>
-    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
-    <symbol id="icon-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
-    <!-- Custom Geometric Brand Monogram: BAYYIN Eye-in-Shield -->
-    <symbol id="brand-bayyin-shield" viewBox="0 0 64 64">
-      <path d="M32 5 L55 15 V33 C55 46.5 44.5 55.2 32 59.5 C19.5 55.2 9 46.5 9 33 V15 Z" fill="rgba(4,26,72,0.78)" stroke="#38e6ff" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M32 10.5 L49.5 18.2 V32.8 C49.5 43.2 41.4 50.2 32 53.8 C22.6 50.2 14.5 43.2 14.5 32.8 V18.2 Z" fill="none" stroke="rgba(165,244,255,0.45)" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M17.5 31.5 C22 24 42 24 46.5 31.5 C42 39 22 39 17.5 31.5 Z" fill="none" stroke="#baf9ff" stroke-width="2.8" stroke-linejoin="round"/>
-      <circle cx="32" cy="31.5" r="5.2" fill="#5eeeff"/>
-      <circle cx="32" cy="31.5" r="2.2" fill="#031230"/>
-    </symbol>
-  </svg>
-
-  <!-- 1. CINEMATIC GSAP 3 INTRO PRELOADER -->
-  <div id="intro-stage" class="intro-stage" aria-hidden="true">
-    <div class="intro-shutter intro-shutter--top"></div>
-    <div class="intro-shutter intro-shutter--bottom"></div>
-    <div class="intro-laser"></div>
-    <div class="intro-core">
-      <div class="intro-emblem-ring">
-        <img src="assets/bayyin-logo-blue.webp" alt="BAYYIN" />
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION — 1:1 Crimson / Obsidian / Pearl-White Editorial Layout  -->
+  <!-- ===================================================================== -->
+  <header class="hero-shell" id="home">
+    <!-- Architectural geometric ribbons & halftone accents -->
+    <div class="geo-ribbon geo-top-left" aria-hidden="true"></div>
+    <div class="geo-ribbon geo-bottom-left" aria-hidden="true"></div>
+    <div class="geo-ribbon geo-bottom-right" aria-hidden="true">
+      <div class="corner-tagline">
+        <span class="corner-brand">مع <b class="ltr">BAYYIN..</b></span>
+        <span class="corner-sub">أمانك في أيدٍ أمينة</span>
       </div>
-      <div class="intro-word">بَيِّن • BAYYIN</div>
-      <div id="intro-telemetry" class="intro-telemetry ltr">INITIALIZING 4-LAB NLP SHIELD...</div>
-      <div class="intro-meter"><div class="intro-meter-fill"></div></div>
     </div>
-    <button type="button" id="intro-skip" class="intro-skip">تخطي الانترو</button>
-  </div>
+    <div class="geo-dots-tr" aria-hidden="true"></div>
 
-  <!-- 2. TOP NAVIGATION BAR (MILLIMETER MATCH TO REFERENCE IMAGE) -->
-  <header id="site-header" class="site-header">
-    <div class="container nav-bar-inner">
-      <!-- Top-Left Brand Mark -->
-      <a href="#hero" class="brand-lockup">
-        <svg class="brand-shield-svg" aria-hidden="true"><use href="#brand-bayyin-shield"></use></svg>
-        <span class="brand-text-col">
-          <strong>BAYYIN</strong>
-          <small>See Through Every Message.</small>
-        </span>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav container" aria-label="التنقل الرئيسي">
+      <!-- Right side in RTL: Primary CTA -->
+      <a href="#analyzer" class="nav-cta-btn">
+        <span>ابدأ الآن</span>
+        <svg class="ic" aria-hidden="true"><use href="#ph-arrow-left-bold"></use></svg>
       </a>
 
-      <!-- Center 5 Links (Exact Order from Reference Image) -->
-      <nav aria-label="التنقل الرئيسي">
-        <ul class="nav-menu">
-          <li>
-            <a href="#hero" class="is-active">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-house-bold"></use></svg>
-              <span>الرئيسية</span>
-            </a>
-          </li>
-          <li>
-            <a href="#features">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-seal-check-bold"></use></svg>
-              <span>المميزات</span>
-            </a>
-          </li>
-          <li>
-            <a href="#about">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-info-bold"></use></svg>
-              <span>عن التطبيق</span>
-            </a>
-          </li>
-          <li>
-            <a href="#stats">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-chart-bar-bold"></use></svg>
-              <span>الإحصائيات</span>
-            </a>
-          </li>
-          <li>
-            <a href="#faq">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-question-bold"></use></svg>
-              <span>الأسئلة الشائعة</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <!-- Center: Floating Frosted Pill Menu -->
+      <ul class="nav-pill" role="menubar">
+        <li>
+          <a href="#home" class="nav-link active">
+            <svg class="ic" aria-hidden="true"><use href="#ph-house-fill"></use></svg>
+            <span>الرئيسية</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="nav-link">
+            <svg class="ic" aria-hidden="true"><use href="#ph-info"></use></svg>
+            <span>عن بيّن</span>
+          </a>
+        </li>
+        <li>
+          <a href="#features" class="nav-link">
+            <svg class="ic" aria-hidden="true"><use href="#ph-star"></use></svg>
+            <span>المميزات</span>
+          </a>
+        </li>
+        <li>
+          <a href="#how-it-works" class="nav-link">
+            <svg class="ic" aria-hidden="true"><use href="#ph-lightning-fill"></use></svg>
+            <span>كيف يعمل؟</span>
+          </a>
+        </li>
+        <li>
+          <a href="#faq" class="nav-link">
+            <svg class="ic" aria-hidden="true"><use href="#ph-question"></use></svg>
+            <span>الأسئلة الشائعة</span>
+          </a>
+        </li>
+      </ul>
 
-      <!-- Top-Right Download App CTA -->
-      <a href="https://github.com/youssef-osama-ai/bayyin-sms-shield" target="_blank" rel="noopener noreferrer" class="btn-download-nav" id="download-apk-btn">
-        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-android-logo-bold"></use></svg>
-        <span>تحميل التطبيق</span>
+      <!-- Left side in RTL: Brand Monogram + Wordmark -->
+      <a href="#home" class="brand-lockup" aria-label="BAYYIN الرئيسية">
+        <span class="brand-wordmark ltr">BAYYIN</span>
+        <svg class="brand-emblem" viewBox="0 0 44 48" width="42" height="46" aria-hidden="true">
+          <defs>
+            <linearGradient id="bCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E11D38" />
+              <stop offset="100%" stop-color="#8B0018" />
+            </linearGradient>
+          </defs>
+          <path d="M22 2L40 9V25C40 35.5 32.2 43 22 46C11.8 43 4 35.5 4 25V9L22 2Z" fill="#111216" stroke="url(#bCrimson)" stroke-width="3"/>
+          <path d="M14 14H24.5C28.4 14 31 16 31 19.2C31 21.3 29.7 22.8 27.6 23.4C30.2 24.1 31.8 26 31.8 28.6C31.8 32.3 28.8 34.5 24.4 34.5H14V14ZM19.2 21.6H23.6C25.1 21.6 26 20.9 26 19.7C26 18.5 25.1 17.9 23.6 17.9H19.2V21.6ZM19.2 30.6H24C25.7 30.6 26.7 29.8 26.7 28.4C26.7 27.1 25.7 26.3 24 26.3H19.2V30.6Z" fill="#FFFFFF"/>
+          <path d="M14 14H19.2V34.5H14V14Z" fill="url(#bCrimson)"/>
+        </svg>
       </a>
+    </nav>
+
+    <!-- Main Hero Grid -->
+    <div class="hero-main container">
+      <!-- Right Column (RTL): Editorial Headline & CTAs -->
+      <div class="hero-copy">
+        <div class="trust-pill">
+          <svg class="ic" aria-hidden="true"><use href="#ph-shield-check-fill"></use></svg>
+          <span>الحماية تبدأ من هنا</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-dark">احمِ نفسك من الاحتيال</span>
+          <span class="title-crimson">بذكاء أكبر</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          أداة متطورة لتحليل الرسائل النصية واكتشاف محاولات الاحتيال البنكي والروابط الضارة بدقة عالية.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#analyzer" class="btn-crimson-primary" id="hero-try-btn">
+            <span>جرّب الآن مجاناً</span>
+            <svg class="ic" aria-hidden="true"><use href="#ph-arrow-left-bold"></use></svg>
+          </a>
+          <button type="button" class="btn-demo-play" id="hero-demo-btn">
+            <span class="play-circle">
+              <svg class="ic" aria-hidden="true"><use href="#ph-play-fill"></use></svg>
+            </span>
+            <span>شاهد تجربة حية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Left Column (RTL): 3D Centerpiece + Vertical Floating KPI Stack -->
+      <div class="hero-visual">
+        <div class="hero-3d-stage" id="hero-3d-stage">
+          <img
+            src="assets/hero-crimson-3d.webp"
+            alt="درع بَيِّن لحماية الرسائل النصية واكتشاف الاحتيال البنكي"
+            class="hero-3d-img"
+            width="793"
+            height="706"
+            loading="eager"
+          />
+        </div>
+
+        <aside class="kpi-rail" aria-label="أرقام ومؤشرات الأداء">
+          <div class="kpi-tile">
+            <svg class="ic kpi-ic" aria-hidden="true"><use href="#ph-shield-check-fill"></use></svg>
+            <strong class="kpi-val ltr">99.5%</strong>
+            <span class="kpi-lbl">دقة في الكشف</span>
+          </div>
+          <div class="kpi-tile">
+            <svg class="ic kpi-ic" aria-hidden="true"><use href="#ph-lightning-fill"></use></svg>
+            <strong class="kpi-val ltr">&lt; 1s</strong>
+            <span class="kpi-lbl">تحليل فوري</span>
+          </div>
+        </aside>
+      </div>
     </div>
+
+    <!-- Bottom Hero Feature Strip (4 Frosted Cards) -->
+    <div class="hero-features container" id="features">
+      <article class="feat-card">
+        <div class="feat-ic-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#ph-chart-bar-fill"></use></svg>
+        </div>
+        <h3>تقارير مفصلة</h3>
+        <p>مع توضيح أسباب القرار</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-ic-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#ph-shield-check-fill"></use></svg>
+        </div>
+        <h3>حماية متقدمة</h3>
+        <p>بأحدث تقنيات معالجة اللغة</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-ic-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#ph-rocket-launch-fill"></use></svg>
+        </div>
+        <h3>تحليل فوري</h3>
+        <p>نتيجة دقيقة في أجزاء من الثانية</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-ic-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#ph-headset-fill"></use></svg>
+        </div>
+        <h3>دعم احترافي</h3>
+        <p>لأننا معك دائماً</p>
+      </article>
+    </div>
+
+    <!-- Scroll Cue -->
+    <a href="#analyzer" class="scroll-cue" aria-label="انتقل لأداة الفحص الفوري">
+      <svg class="ic" aria-hidden="true"><use href="#ph-mouse-simple"></use></svg>
+    </a>
   </header>
 
+  <!-- ===================================================================== -->
+  <!-- LIVE INTERACTIVE SMS ANALYZER + X-RAY 4-LAB + STAGE-5 CONTEXT REPORT  -->
+  <!-- ===================================================================== -->
   <main>
-    <!-- 3. FULL-BLEED CINEMATIC HERO (EXACT COMPOSITION OF REFERENCE IMAGE) -->
-    <section id="hero" class="hero-canvas-stage">
-      <canvas id="hero-particles" aria-hidden="true"></canvas>
+    <section class="analyzer-section container" id="analyzer">
+      <div class="section-head">
+        <h2>افحص رسالتك <span class="text-crimson">الآن</span></h2>
+        <p>الصق أي رسالة SMS أو واتساب مشبوهة ليكشف محرك بَيِّن (4 طبقات + تحليل السياق والنفي) حقيقتها فوراً.</p>
+      </div>
 
-      <div class="container hero-foreground">
-        <!-- Upper Main Row: Cyber-Dragon Backdrop (Left) | Wordmark + Live Analyzer (Center) | Live 3D Phone (Right) -->
-        <div class="hero-main-grid">
-          <div class="dragon-spacer" aria-hidden="true"></div>
-
-          <!-- Center Title + Live Interactive Analyzer Box -->
-          <div class="hero-center-col">
-            <div class="hero-shield-tag">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-shield-check-bold"></use></svg>
-              <span>أمان رقمي أذكي .. لحياة أكثر أماناً</span>
-            </div>
-
-            <div class="hero-chrome-ar">بَيِّن</div>
-            <div class="hero-chrome-en ltr">BAYYIN</div>
-            <h1 class="hero-headline">اكتشف رسائل النصب والاحتيال قبل أن تقع في الفخ</h1>
-            <p class="hero-subline">تطبيق مدعوم بالتحليل اللغوي المتقدم لحماية رسائلك من الاحتيال والروابط الخطرة</p>
-
-            <!-- LIVE GLASSMORPHIC ANALYZER CONSOLE -->
-            <div id="analyzer-box" class="analyzer-glass-box">
-              <div class="analyzer-top-tab">جرّب الآن</div>
-
-              <div class="analyzer-input-row">
-                <div class="analyzer-chat-icon" aria-hidden="true">
-                  <svg class="icon icon-lg"><use href="#icon-ph-chat-teardrop-text-bold"></use></svg>
-                </div>
-
-                <div class="sms-input-shell">
-                  <button type="button" id="paste-btn" class="sms-paste-icon-btn" title="لصق الرسالة من الحافظة وفحصها فوراً" aria-label="لصق من الحافظة">
-                    <svg class="icon" aria-hidden="true"><use href="#icon-ph-clipboard-text-bold"></use></svg>
-                  </button>
-                  <input id="sms-input" type="text" class="sms-main-input" placeholder="الصق رسالتك هنا للتحليل الفوري..." autocomplete="off" />
-                </div>
-              </div>
-
-              <div class="analyzer-action-row">
-                <div class="analyzer-badges-group">
-                  <button type="button" class="mini-trust-pill" data-preset="prize" title="جرّب رسالة جائزة وهمية">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-lightning-bold"></use></svg>
-                    <span>تحليل فوري</span>
-                  </button>
-                  <button type="button" class="mini-trust-pill" data-preset="bank" title="جرّب رسالة انتحال بنكي">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-shield-check-bold"></use></svg>
-                    <span>دقة عالية</span>
-                  </button>
-                  <button type="button" id="edge-mode-pill" class="mini-trust-pill" data-preset="otp" title="يعمل أونلاين عبر Cloudflare Edge وأوفلاين">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-cloud-check-bold"></use></svg>
-                    <span id="edge-pill-text">يعمل أونلاين وأوفلاين</span>
-                  </button>
-                </div>
-
-                <button type="button" id="analyze-btn" class="btn-analyze-glow">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-caret-double-left-bold"></use></svg>
-                  <span>تحليل الرسالة</span>
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-magnifying-glass-bold"></use></svg>
-                </button>
-              </div>
-
-              <!-- Compact Quick Egyptian Samples & Optional Sender Strip -->
-              <div class="analyzer-quick-bar">
-                <div class="quick-presets">
-                  <button type="button" class="quick-chip is-active" data-preset="bank">انتحال البنك الأهلي</button>
-                  <button type="button" class="quick-chip" data-preset="prize">جائزة مبروق</button>
-                  <button type="button" class="quick-chip" data-preset="wallet">فودافون كاش</button>
-                  <button type="button" class="quick-chip" data-preset="otp">كود OTP رسمي</button>
-                  <button type="button" class="quick-chip" data-preset="safe">رسالة آمنة</button>
-                </div>
-                <div class="quick-tools">
-                  <input id="sender-input" type="text" class="sender-mini-input ltr" placeholder="المرسل (اختياري)" autocomplete="off" />
-                  <button type="button" id="open-history-btn" class="btn-history-mini" aria-label="سجل الفحص">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-clock-counter-clockwise-bold"></use></svg>
-                    <span id="history-count">0</span>
-                  </button>
-                </div>
-              </div>
-
-              <div id="inline-error" class="inline-error-msg" role="alert"></div>
-            </div>
+      <div class="analyzer-card">
+        <div class="analyzer-top-bar">
+          <div class="preset-bar" role="group" aria-label="رسائل تجريبية سريعة">
+            <span class="preset-lbl">جرّب مثالاً:</span>
+            <button type="button" class="preset-chip" data-preset="bank">انتحال البنك الأهلي + OTP</button>
+            <button type="button" class="preset-chip" data-preset="calm">تصيد هادئ بنموذج مرفق</button>
+            <button type="button" class="preset-chip" data-preset="advisory">تحذير أمني مقتبس (آمن)</button>
+            <button type="button" class="preset-chip" data-preset="hijack">تحذير متبوع بنموذج (خداع)</button>
+            <button type="button" class="preset-chip" data-preset="safe">رسالة بنكية سليمة</button>
           </div>
-
-          <!-- Right Wing: LIVE REACTIVE 3D TILTED SMARTPHONE -->
-          <div class="hero-phone-col">
-            <div id="phone-rig" class="phone-rig" data-status="SCAM">
-              <div class="phone-orbit-ring" aria-hidden="true"></div>
-              <div class="phone-orbit-ring phone-orbit-ring--outer" aria-hidden="true"></div>
-              <div class="orbit-badge orbit-badge--left" aria-hidden="true">
-                <svg class="icon icon-sm"><use id="orbit-icon-l" href="#icon-ph-warning-bold"></use></svg>
-              </div>
-              <div class="orbit-badge orbit-badge--right" aria-hidden="true">
-                <svg class="icon icon-sm"><use id="orbit-icon-r" href="#icon-ph-warning-bold"></use></svg>
-              </div>
-
-              <div class="phone-chassis">
-                <div class="phone-screen">
-                  <div class="phone-status-bar">
-                    <span>9:41</span>
-                    <span class="phone-notch" aria-hidden="true"></span>
-                    <span class="phone-status-icons" aria-hidden="true">
-                      <svg class="icon icon-xs"><use href="#icon-ph-cell-signal-full-bold"></use></svg>
-                      <svg class="icon icon-xs"><use href="#icon-ph-wifi-high-bold"></use></svg>
-                      <svg class="icon icon-xs"><use href="#icon-ph-battery-full-bold"></use></svg>
-                    </span>
-                  </div>
-
-                  <div class="phone-app-bar">
-                    <svg aria-hidden="true"><use href="#brand-bayyin-shield"></use></svg>
-                    <span>BAYYIN</span>
-                  </div>
-
-                  <div class="phone-verdict-card">
-                    <div class="phone-verdict-icon" aria-hidden="true">
-                      <svg class="icon icon-lg"><use id="phone-verdict-svg" href="#icon-ph-warning-bold"></use></svg>
-                    </div>
-                    <div id="phone-verdict-title" class="phone-verdict-title">احتيال مؤكد</div>
-                    <div id="phone-verdict-risk" class="phone-verdict-risk">نسبة الخطورة: 98%</div>
-                  </div>
-
-                  <div class="phone-why-box">
-                    <h4>لماذا؟</h4>
-                    <ul id="phone-why-list" class="phone-why-list">
-                      <li><span class="phone-why-dot"></span><span>وجود رابط مشبوه</span></li>
-                      <li><span class="phone-why-dot"></span><span>أسلوب إلحاح وتهديد</span></li>
-                      <li><span class="phone-why-dot"></span><span>انتحال اسم بنك</span></li>
-                    </ul>
-                  </div>
-
-                  <button type="button" id="phone-action-btn" class="phone-action-pill">
-                    <svg class="icon icon-sm" aria-hidden="true"><use id="phone-action-svg" href="#icon-ph-x-circle-bold"></use></svg>
-                    <span id="phone-action-text">تم حظر الرابط تلقائياً</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div class="edge-status" id="edge-status">
+            <span class="status-dot"></span>
+            <span id="edge-status-text">متصل بسيرفر بَيِّن السحابي</span>
           </div>
         </div>
 
-        <!-- 4 FEATURE GLASS CARDS ROW (EXACT ORDER FROM REFERENCE IMAGE) -->
-        <div class="hero-features-row">
-          <a href="#xray-section" class="glass-feature-card">
-            <div class="glass-feature-icon" aria-hidden="true">
-              <svg class="icon icon-xl"><use href="#icon-ph-shield-check-bold"></use></svg>
-            </div>
-            <div class="glass-feature-copy">
-              <h3>حماية شاملة</h3>
-              <p>من جميع أنواع الاحتيال والرسائل المشبوهة</p>
-            </div>
-            <span class="card-arrow-badge" aria-hidden="true"><svg class="icon icon-xs"><use href="#icon-ph-arrow-right-bold"></use></svg></span>
-          </a>
-
-          <a href="#features" class="glass-feature-card">
-            <div class="glass-feature-icon" aria-hidden="true">
-              <svg class="icon icon-xl"><use href="#icon-ph-fingerprint-bold"></use></svg>
-            </div>
-            <div class="glass-feature-copy">
-              <h3>تحليل لغوي متقدم</h3>
-              <p>يفهم الرسائل باللهجة المصرية ويكشف الخطر بدقة</p>
-            </div>
-            <span class="card-arrow-badge" aria-hidden="true"><svg class="icon icon-xs"><use href="#icon-ph-arrow-right-bold"></use></svg></span>
-          </a>
-
-          <a href="#stats" class="glass-feature-card">
-            <div class="glass-feature-icon" aria-hidden="true">
-              <svg class="icon icon-xl"><use href="#icon-ph-lightning-bold"></use></svg>
-            </div>
-            <div class="glass-feature-copy">
-              <h3>تحليل فوري</h3>
-              <p>في أقل من ثانية</p>
-            </div>
-            <span class="card-arrow-badge" aria-hidden="true"><svg class="icon icon-xs"><use href="#icon-ph-arrow-right-bold"></use></svg></span>
-          </a>
-
-          <a href="#about" class="glass-feature-card">
-            <div class="glass-feature-icon" aria-hidden="true">
-              <svg class="icon icon-xl"><use href="#icon-ph-cloud-check-bold"></use></svg>
-            </div>
-            <div class="glass-feature-copy">
-              <h3>يعمل أونلاين وأوفلاين</h3>
-              <p>لحمايتك دائماً</p>
-            </div>
-            <span class="card-arrow-badge" aria-hidden="true"><svg class="icon icon-xs"><use href="#icon-ph-arrow-right-bold"></use></svg></span>
-          </a>
+        <div class="input-grid">
+          <div class="textarea-wrap">
+            <label for="sms-input" class="sr-only">نص الرسالة</label>
+            <textarea id="sms-input" rows="4" placeholder="الصق نص الرسالة هنا للتحليل الفوري... (عربي، مصري، فرانكو أو إنجليزي)"></textarea>
+            <button type="button" class="paste-icon-btn" id="paste-btn" aria-label="لصق من الحافظة" title="لصق من الحافظة">
+              <svg class="ic" aria-hidden="true"><use href="#ph-clipboard-text"></use></svg>
+            </button>
+          </div>
         </div>
 
-        <!-- BOTTOM GLASS STATS CAPSULE + TAGLINE RIBBON -->
+        <div class="analyzer-controls">
+          <div class="sender-wrap">
+            <label for="sender-input" class="sr-only">اسم أو رقم المُرسِل</label>
+            <input type="text" id="sender-input" placeholder="هوية المُرسِل (اختياري: مثل NBE أو 010...)" />
+          </div>
+          <button type="button" class="btn-crimson-primary btn-analyze" id="analyze-btn">
+            <svg class="ic" aria-hidden="true"><use href="#ph-magnifying-glass-bold"></use></svg>
+            <span>تحليل الرسالة الآن</span>
+          </button>
+        </div>
+
+        <div class="inline-error" id="inline-error" hidden></div>
+      </div>
+
+      <!-- X-RAY REPORT PANEL (hidden until first analysis) -->
+      <div class="xray-panel" id="xray-panel" hidden>
+        <div class="xray-header" id="xray-header">
+          <div class="xray-verdict-group">
+            <span class="verdict-pill" id="xray-verdict-pill">احتيال مؤكد • 94%</span>
+            <span class="meta-chip" id="xray-risk-level">خطورة مرتفعة جداً</span>
+            <span class="meta-chip" id="xray-confidence">ثقة التوافق: 96%</span>
+            <span class="meta-chip" id="xray-intent">SCAM_REQUEST</span>
+            <span class="meta-chip" id="xray-category">انتحال بنكي</span>
+          </div>
+          <div class="xray-latency ltr" id="xray-latency">12ms • Edge v3.4</div>
+        </div>
+
+        <div class="disagreement-banner" id="xray-disagreement" hidden></div>
+
+        <!-- Highlighted Message + Span Legend -->
+        <div class="xray-block">
+          <h4>نص الرسالة مع تظليل مؤشرات الخطر:</h4>
+          <div class="highlighted-msg" id="xray-highlighted-text"></div>
+          <div class="span-legend" id="xray-span-legend" hidden></div>
+        </div>
+
+        <!-- Reasons + Extracted Entities -->
+        <div class="xray-two-col">
+          <div class="xray-block">
+            <h4>لماذا وصل بَيِّن لهذا القرار؟</h4>
+            <ul class="reasons-list" id="xray-reasons"></ul>
+          </div>
+          <div class="xray-block">
+            <h4>الروابط والكيانات المستخرجة (مفصولة حسب النوع):</h4>
+            <div class="extracted-box" id="xray-extracted"></div>
+          </div>
+        </div>
+
+        <!-- 4-Lab Breakdown Cards -->
+        <div class="xray-block">
+          <div class="labs-head">
+            <h4>تفاصيل محرك الـ 4 طبقات (AIE241)</h4>
+            <span class="labs-sub">درجة الاشتباه | الوزن الفعلي والأثر في القرار (مجموع الأوزان = 100%)</span>
+          </div>
+          <div class="labs-grid" id="xray-labs-grid"></div>
+          <div class="math-box" id="xray-math-box"></div>
+        </div>
+
+        <!-- Recommendation + Feedback -->
+        <div class="xray-footer">
+          <div class="recommendation-box" id="xray-recommendation"></div>
+          <div class="feedback-bar">
+            <span>تقييمك للتقرير:</span>
+            <button type="button" class="fb-btn" data-vote="scam">إبلاغ كمحتوى احتيالي</button>
+            <button type="button" class="fb-btn" data-vote="safe">إبلاغ كمحتوى سليم</button>
+            <span class="fb-thanks" id="fb-thanks" hidden>تم تسجيل ملاحظتك بنجاح</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HOW IT WORKS — 4 LABS + STAGE 5 CONTEXT ENGINE                        -->
+    <!-- ===================================================================== -->
+    <section class="pipeline-section container" id="how-it-works">
+      <div class="section-head">
+        <h2>كيف يكشف <span class="text-crimson ltr">BAYYIN</span> الاحتيال؟</h2>
+        <p>معمارية هجينة من 4 طبقات معالجة لغة طبيعية + طبقة خامسة لفهم النفي والاقتباس والخداع المزدوج.</p>
+      </div>
+      <div class="pipeline-grid">
+        <article class="pipe-card">
+          <span class="pipe-num ltr">01</span>
+          <h3>كشف الانتحال والكيانات (NER)</h3>
+          <p>يستخرج أسماء البنوك والمحافظ وشركات الاتصالات ويقارنها بهوية المُرسِل ونطاق الرابط الرسمي.</p>
+        </article>
+        <article class="pipe-card">
+          <span class="pipe-num ltr">02</span>
+          <h3>درع الأنماط والروابط (Regex)</h3>
+          <p>يرصد الروابط المختصرة والمزيفة، أرقام الموبايل الشخصية، وطلبات أكواد OTP والبيانات السرية.</p>
+        </article>
+        <article class="pipe-card">
+          <span class="pipe-num ltr">03</span>
+          <h3>تحليل العبارات (TF-IDF N-Grams)</h3>
+          <p>نموذج مزدوج (كلمات 1–2 + حروف 3–5) يفهم اللهجة المصرية والتمويه الإملائي مثل «مبروق» و«فودفون».</p>
+        </article>
+        <article class="pipe-card">
+          <span class="pipe-num ltr">04</span>
+          <h3>الفهم الدلالي + السياق (Word2Vec + Stage 5)</h3>
+          <p>يميز بين طلب OTP الحقيقي والتحذير الأمني المقتبس، ويكشف الخداع المزدوج (Advisory Hijack).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABOUT & FAQ                                                           -->
+    <!-- ===================================================================== -->
+    <section class="about-faq-section container" id="about">
+      <div class="about-card">
         <div>
-          <div class="hero-stats-capsule">
-            <div class="stat-capsule-item">
-              <div class="stat-capsule-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-ph-users-three-bold"></use></svg></div>
-              <div class="stat-capsule-text">
-                <strong>+1M</strong>
-                <span>مستخدم سعيد</span>
-              </div>
-            </div>
-            <div class="stat-capsule-item">
-              <div class="stat-capsule-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-ph-shield-check-bold"></use></svg></div>
-              <div class="stat-capsule-text">
-                <strong>99.8%</strong>
-                <span>معدل الدقة</span>
-              </div>
-            </div>
-            <div class="stat-capsule-item">
-              <div class="stat-capsule-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-ph-lightning-bold"></use></svg></div>
-              <div class="stat-capsule-text">
-                <strong>&lt;1s</strong>
-                <span>وقت التحليل</span>
-              </div>
-            </div>
-            <div class="stat-capsule-item">
-              <div class="stat-capsule-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-ph-globe-hemisphere-east-bold"></use></svg></div>
-              <div class="stat-capsule-text">
-                <strong>22+</strong>
-                <span>دولة عربية</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-bottom-ribbon">
-            <span class="ribbon-slashes" aria-hidden="true">///</span>
-            <span>التكنولوجيا في خدمتك .. أمانك مسؤوليتنا — <bdi dir="ltr" class="ribbon-brand">BAYYIN</bdi></span>
-            <span class="ribbon-slashes" aria-hidden="true">///</span>
-          </div>
+          <h2>عن مشروع <span class="text-crimson">بَيِّن</span></h2>
+          <p>
+            مُدرَّب على أكثر من <strong>96,000 رسالة</strong> عربية ومصرية وإنجليزية (حقيقية ومخصصة للهجة المصرية)،
+            بدقة اختبار <strong>99.53%</strong> و <strong>0% إنذارات كاذبة</strong> على أكواد الـ OTP الرسمية.
+            متاح كتطبيق Android بديل للـ SMS وموقع فحص فوري متصلين بنفس المحرك السحابي.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div><strong class="ltr">96,057</strong><span>رسالة تدريب واختبار</span></div>
+          <div><strong class="ltr">100%</strong><span>Precision على الاختبار</span></div>
+          <div><strong class="ltr">5</strong><span>مراحل تحليل لغوي وسياقي</span></div>
         </div>
       </div>
-    </section>
 
-    <!-- 4. LIVE X-RAY FORENSIC DECONSTRUCTION PANEL (SYNCS WITH HERO INPUT & 3D PHONE) -->
-    <section id="xray-section" class="section-band">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-kicker"><bdi dir="ltr">LIVE X-RAY REPORT // 4-LAB NLP</bdi></span>
-          <h2>تقرير التشريح التفصيلي للرسالة</h2>
-          <p>هنا يظهر تشريح رسالتك بالكامل: عبارات الخطر المظللة، الروابط المستخرجة، ونتيجة كل طبقة من طبقات الـ NLP الأربعة.</p>
+      <div class="faq-wrap" id="faq">
+        <div class="section-head">
+          <h2>الأسئلة <span class="text-crimson">الشائعة</span></h2>
         </div>
-
-        <div id="xray-panel" class="xray-report-panel reveal-up" data-status="SCAM" aria-live="polite">
-          <div class="xray-report-grid">
-            <!-- Right Column: Highlighted Message + Reasons + Extracted Entities -->
-            <div class="xray-main-col">
-              <div class="xray-top-bar">
-                <span id="xray-verdict-chip" class="verdict-chip">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-warning-bold"></use></svg>
-                  <span id="xray-verdict-label">احتيال مؤكد • 100%</span>
-                </span>
-                <div style="display:flex;flex-wrap:wrap;gap:6px">
-                  <span id="xray-cat-tag" class="telemetry-tag">انتحال بنكي</span>
-                  <span id="xray-sender-tag" class="telemetry-tag mono"><bdi dir="ltr">Sender: 01122334455</bdi></span>
-                  <span id="xray-latency-tag" class="telemetry-tag mono"><bdi dir="ltr">0ms • 4-Lab Edge</bdi></span>
-                </div>
-              </div>
-
-              <!-- Safe OTP Copy Box (Visible ONLY on legit OTP messages) -->
-              <div id="otp-banner" class="otp-banner">
-                <div>
-                  <span style="display:block;font-size:0.76rem;color:var(--otp-bright)">رمز تحقق موثوق — لا تشاركه مع أحد</span>
-                  <strong id="otp-digits" class="otp-digits"><bdi dir="ltr">482910</bdi></strong>
-                </div>
-                <button type="button" id="copy-otp-btn" class="btn-copy-otp">
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-copy-bold"></use></svg>
-                  <span>نسخ الكود</span>
-                </button>
-              </div>
-
-              <div>
-                <h3 style="font-size:0.94rem;margin-bottom:8px;display:flex;align-items:center;gap:7px">
-                  <svg class="icon icon-sm" style="color:var(--cyan-bright)" aria-hidden="true"><use href="#icon-ph-eye-bold"></use></svg>
-                  <span>نص الرسالة مع تظليل عبارات الخطر:</span>
-                </h3>
-                <div id="xray-message-well" class="xray-message-well"></div>
-              </div>
-
-              <div>
-                <h3 style="font-size:0.94rem;margin-bottom:8px">لماذا وصل بَيِّن لهذا القرار؟</h3>
-                <ul id="xray-reasons-list" class="xray-reasons-list"></ul>
-              </div>
-
-              <div>
-                <h3 style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:8px">الكيانات والروابط المستخرجة:</h3>
-                <div id="xray-entities-wrap" class="entities-wrap"></div>
-              </div>
-
-              <div class="feedback-row">
-                <span>هل تقييم بَيِّن دقيق؟ ساعدنا نطوّر حماية المستخدم المصري:</span>
-                <div style="display:flex;gap:8px">
-                  <button type="button" id="fb-scam-btn" class="btn-fb">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-flag-bold"></use></svg>
-                    <span>تأكيد: نصب</span>
-                  </button>
-                  <button type="button" id="fb-safe-btn" class="btn-fb">
-                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-ph-thumbs-up-bold"></use></svg>
-                    <span>الرسالة آمنة</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Left Column: 4-Lab Breakdown Meters -->
-            <div class="xray-labs-col">
-              <div>
-                <h3 style="font-size:1rem;margin-bottom:16px;color:#ffffff">تفاصيل محرك الـ 4 طبقات (<bdi dir="ltr">AIE241</bdi>)</h3>
-                <div style="display:flex;flex-direction:column;gap:16px">
-                  <div class="lab-meter-item">
-                    <div class="lab-meter-top">
-                      <span><bdi dir="ltr">Lab 1: NER</bdi> (كشف الانتحال والكيانات)</span>
-                      <span id="lab1-val" class="mono" style="color:var(--v-color)">0%</span>
-                    </div>
-                    <div class="lab-meter-track"><div id="lab1-fill" class="lab-meter-fill"></div></div>
-                    <div id="lab1-note" class="lab-meter-note">—</div>
-                  </div>
-
-                  <div class="lab-meter-item">
-                    <div class="lab-meter-top">
-                      <span><bdi dir="ltr">Lab 2: Regex</bdi> (درع الأنماط والروابط)</span>
-                      <span id="lab2-val" class="mono" style="color:var(--v-color)">0%</span>
-                    </div>
-                    <div class="lab-meter-track"><div id="lab2-fill" class="lab-meter-fill"></div></div>
-                    <div id="lab2-note" class="lab-meter-note">—</div>
-                  </div>
-
-                  <div class="lab-meter-item">
-                    <div class="lab-meter-top">
-                      <span><bdi dir="ltr">Lab 3: TF-IDF</bdi> (التصنيف المزدوج)</span>
-                      <span id="lab3-val" class="mono" style="color:var(--v-color)">0%</span>
-                    </div>
-                    <div class="lab-meter-track"><div id="lab3-fill" class="lab-meter-fill"></div></div>
-                    <div id="lab3-note" class="lab-meter-note">—</div>
-                  </div>
-
-                  <div class="lab-meter-item">
-                    <div class="lab-meter-top">
-                      <span><bdi dir="ltr">Lab 4: Word2Vec</bdi> (السياق الدلالي)</span>
-                      <span id="lab4-val" class="mono" style="color:var(--v-color)">0%</span>
-                    </div>
-                    <div class="lab-meter-track"><div id="lab4-fill" class="lab-meter-fill"></div></div>
-                    <div id="lab4-note" class="lab-meter-note">—</div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="xray-advice-box" style="padding:14px 16px;border-radius:12px;background:rgba(4,16,46,0.8);border:1px solid rgba(56,189,248,0.24);font-size:0.86rem;color:var(--ink-ice)">
-                جاري فحص الرسالة عبر محرك Cloudflare Edge...
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. المميزات — 4-LAB NLP ARCHITECTURE -->
-    <section id="features" class="section-band section-band--alt">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-kicker"><bdi dir="ltr">ARCHITECTURE // 4-LAB PIPELINE</bdi></span>
-          <h2>كيف يكشف بَيِّن الاحتيال في 4 مراحل؟</h2>
-          <p>معمارية هجينة مبنية بالكامل على منهج المعالجة اللغوية الطبيعية (<bdi dir="ltr">AIE241</bdi>) ومدرّبة على 83,158 رسالة عربية ومصرية.</p>
-        </div>
-
-        <div class="labs-4-grid">
-          <article class="cyber-card reveal-up">
-            <div>
-              <span class="cyber-num">01</span>
-              <h3><bdi dir="ltr">Lab 1: NER</bdi></h3>
-              <span class="role">كشف انتحال البنوك والجهات الرسمية</span>
-              <p>يتعرف على البنوك والمحافظ المصرية داخل النص ويطابقها بهوية المرسل لكشف الأرقام الشخصية التي تنتحل صفة البنوك.</p>
-            </div>
-            <div class="cyber-foot"><bdi dir="ltr">NLTK + SPACY ENTITYRULER</bdi></div>
-          </article>
-
-          <article class="cyber-card reveal-up">
-            <div>
-              <span class="cyber-num">02</span>
-              <h3><bdi dir="ltr">Lab 2: Regex</bdi></h3>
-              <span class="role">درع التعبيرات النمطية والروابط</span>
-              <p>يوحّد الحروف العربية ويضغط المد، ويستخرج الروابط المختصرة وأرقام التحويل وأكواد الـ OTP ويظلّل عبارات الخطر.</p>
-            </div>
-            <div class="cyber-foot"><bdi dir="ltr">ARABIC NORMALIZER + SHIELD</bdi></div>
-          </article>
-
-          <article class="cyber-card reveal-up">
-            <div>
-              <span class="cyber-num">03</span>
-              <h3><bdi dir="ltr">Lab 3: TF-IDF</bdi></h3>
-              <span class="role">تحليل العبارات والأخطاء الإملائية</span>
-              <p>يجمع Word (1,2) وChar (3,5) N-Grams ليفرّق بين التهنئة الحقيقية ورسائل «مبروق كسب» المموّهة إملائياً.</p>
-            </div>
-            <div class="cyber-foot"><bdi dir="ltr">80K DUAL WORD + CHAR</bdi></div>
-          </article>
-
-          <article class="cyber-card reveal-up">
-            <div>
-              <span class="cyber-num">04</span>
-              <h3><bdi dir="ltr">Lab 4: Word2Vec</bdi></h3>
-              <span class="role">الفهم الدلالي للعامية المصرية</span>
-              <p>متجهات SGNS بـ 64 بُعد مدرّبة على 1.3 مليون زوج سياقي لفهم المرادفات وتصنيف نوع النصب من بين 5 فئات بدقة 96.8%.</p>
-            </div>
-            <div class="cyber-foot"><bdi dir="ltr">PURE-NUMPY SGNS • 64-DIM</bdi></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. عن التطبيق — INTERACTIVE 5-TAB SCAM ANATOMY -->
-    <section id="about" class="section-band">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-kicker"><bdi dir="ltr">SCAM ANATOMY // EGYPT</bdi></span>
-          <h2>تشريح أشهر 5 حيل نصب SMS في مصر</h2>
-          <p>اختر أي نوع من أنواع الاحتيال لتكتشف أسلوب النصاب وتجرّب المثال فوراً في المختبر الحي.</p>
-        </div>
-
-        <div id="anatomy-tabs" class="anatomy-tabs reveal-up" role="tablist"></div>
-        <div id="anatomy-panel" class="anatomy-panel reveal-up" role="tabpanel"></div>
-      </div>
-    </section>
-
-    <!-- 7. الإحصائيات — VERIFIED AIE241 BENCHMARKS & ANDROID APK -->
-    <section id="stats" class="section-band section-band--alt">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-kicker"><bdi dir="ltr">BENCHMARK PROOF // AIE241</bdi></span>
-          <h2>أرقام الاختبار العلمي الفعلي</h2>
-          <p>نتائج مُثبتة على مجموعة اختبار منفصلة بالكامل بنسبة 20% (16,632 رسالة غير مرئية أثناء التدريب).</p>
-        </div>
-
-        <div class="stats-4-grid reveal-up">
-          <div class="bench-tile">
-            <strong><bdi dir="ltr">99.44%</bdi></strong>
-            <span>الدقة الإجمالية</span>
-            <small>محرك الـ 4 لابات الهجين</small>
-          </div>
-          <div class="bench-tile">
-            <strong><bdi dir="ltr">0</bdi></strong>
-            <span>إنذارات كاذبة (FP)</span>
-            <small>Precision = 100% للرسائل الآمنة</small>
-          </div>
-          <div class="bench-tile">
-            <strong><bdi dir="ltr">83,158</bdi></strong>
-            <span>رسالة تدريب واختبار</span>
-            <small>مصرية + عربية فصحى</small>
-          </div>
-          <div class="bench-tile">
-            <strong><bdi dir="ltr">96.80%</bdi></strong>
-            <span>تصنيف نوع النصب</span>
-            <small>عبر 5 فئات احتيال مصرية</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. الأسئلة الشائعة — INTERACTIVE FAQ ACCORDION -->
-    <section id="faq" class="section-band">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="section-kicker"><bdi dir="ltr">FAQ // PRIVACY &amp; TECH</bdi></span>
-          <h2>الأسئلة الشائعة</h2>
-        </div>
-
-        <div class="faq-list reveal-up">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-q">
-              <span>هل يتم حفظ رسائلي الشخصية على السيرفر؟</span>
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-caret-down-bold"></use></svg>
-            </button>
-            <div class="faq-a">لا أبداً؛ يتم فحص نص الرسالة في الذاكرة لحظياً عبر Cloudflare Edge (&lt;1ms) ثم إرجاع النتيجة دون تخزين محتوى رسائلك في أي قاعدة بيانات، كما يُحفظ سجل الفحص محلياً داخل متصفحك فقط.</div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>إزاي بَيِّن يفرّق بين تهنئة حقيقية («مبروك التخرج») ورسالة نصب («مبروق كسب»)؟</span>
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-caret-down-bold"></use></svg>
-            </button>
-            <div class="faq-a">بفضل الدمج بين Word Bigrams وCharacter N-Grams في Lab 3 ومتجهات Word2Vec في Lab 4؛ المحرك يفهم السياق الكامل ولا يعتمد على كلمة «مبروك» وحدها، ولذلك حقق صفر أخطاء (0 False Positives) على الرسائل الآمنة.</div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>هل يحظر بَيِّن أكواد التفعيل البنكية (OTP) بالخطأ؟</span>
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-caret-down-bold"></use></svg>
-            </button>
-            <div class="faq-a">لا! يحتوي Lab 2 على طبقة مخصصة للتحقق من أكواد الـ OTP الرسمية (مع خلوها من الروابط المشبوهة وطلبات الـ CVV)، ويعرضها ببطاقة ذهبية آمنة مع زر نسخ فوري للكود.</div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>هل يعمل تطبيق الأندرويد بدون إنترنت؟</span>
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-caret-down-bold"></use></svg>
-            </button>
-            <div class="faq-a">نعم! يعمل التطبيق أونلاين عبر محرك الـ 4 لابات السحابي، وفي حال انقطاع الإنترنت يتحول تلقائياً للدرع المحلي (Offline Lab 2 Regex Shield) ليكشف الروابط والمحاولات الخطرة فوراً.</div>
-          </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>هل يفهم بَيِّن الفرق بين تحذير البنك ورسالة النصب؟</span>
+              <svg class="ic" aria-hidden="true"><use href="#ph-caret-down-bold"></use></svg>
+            </summary>
+            <p>نعم، طبقة السياق (Stage 5) تحلل النفي والاقتباس ونهاية الرسالة؛ فتميّز بين تحذير أمني يقول «لا تشارك OTP» وبين رسالة تطلب منك إرساله أو فتح نموذج تحقق مرفق.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>هل يتم حفظ رسائلي أو مشاركتها؟</span>
+              <svg class="ic" aria-hidden="true"><use href="#ph-caret-down-bold"></use></svg>
+            </summary>
+            <p>التحليل يتم فورياً على الحافة السحابية (Cloudflare Edge) في أجزاء من الثانية دون تخزين محتوى رسائلك الشخصية.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>هل يدعم اللهجة المصرية والفرانكو والإنجليزية؟</span>
+              <svg class="ic" aria-hidden="true"><use href="#ph-caret-down-bold"></use></svg>
+            </summary>
+            <p>نعم، المحرك مُدرَّب على العامية المصرية، الفصحى، الفرانكو-أراب، والإنجليزية، ويكشف التمويه الإملائي والمسافات المتعمدة بين الحروف.</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 9. FOOTER (MANDATORY IDENTITY: YOUSSEF AI) -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-credit">
-        <strong>بَيِّن (<bdi dir="ltr">BAYYIN</bdi>) — تطوير <bdi dir="ltr">Youssef AI</bdi></strong>
-        <span>مشروع المعالجة اللغوية الطبيعية (<bdi dir="ltr">AIE241</bdi>) • جميع الحقوق محفوظة 2026</span>
+      <div class="footer-brand">
+        <strong class="ltr">BAYYIN — بَيِّن</strong>
+        <span>تطوير: <strong>Youssef AI</strong> • مشروع معالجة اللغات الطبيعية (AIE241)</span>
       </div>
-      <div class="footer-contacts">
-        <a href="https://wa.me/201020451206" target="_blank" rel="noopener noreferrer" class="contact-pill">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-          <span class="mono"><bdi dir="ltr">01020451206</bdi></span>
-        </a>
-        <a href="mailto:youssefosama.ai7@gmail.com" class="contact-pill">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-envelope-simple-bold"></use></svg>
-          <span class="mono"><bdi dir="ltr">youssefosama.ai7@gmail.com</bdi></span>
-        </a>
-        <a href="https://www.tiktok.com/@nextgen.devs" target="_blank" rel="noopener noreferrer" class="contact-pill">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-tiktok"></use></svg>
-          <span class="mono"><bdi dir="ltr">@nextgen.devs</bdi></span>
-        </a>
+      <div class="footer-links">
+        <a href="https://wa.me/201020451206" target="_blank" rel="noopener">واتساب: 01020451206</a>
+        <a href="mailto:youssefosama.ai7@gmail.com">youssefosama.ai7@gmail.com</a>
+        <a href="https://www.tiktok.com/@nextgen.devs" target="_blank" rel="noopener" class="ltr">@nextgen.devs</a>
       </div>
     </div>
   </footer>
 
-  <!-- SCAN HISTORY DRAWER (Hidden Scrollbar) -->
-  <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside id="history-drawer" class="history-drawer" aria-label="سجل الفحص المحلي">
-    <div class="drawer-head">
-      <strong style="display:flex;align-items:center;gap:8px">
-        <svg class="icon icon-sm" style="color:var(--cyan-bright)" aria-hidden="true"><use href="#icon-ph-clock-counter-clockwise-bold"></use></svg>
-        <span>سجل الفحص المحلي</span>
-      </strong>
-      <button type="button" id="close-history-btn" aria-label="إغلاق السجل" style="color:var(--ink-ice);padding:6px">
-        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-ph-x-bold"></use></svg>
-      </button>
-    </div>
-    <div id="history-list" class="drawer-list"></div>
-    <div class="drawer-foot">
-      <span>يُحفظ محلياً في جهازك فقط</span>
-      <button type="button" id="clear-history-btn" style="color:#fda4af;font-weight:700">مسح السجل</button>
-    </div>
-  </aside>
-
-  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-
-  <!-- GSAP 3 + ScrollTrigger -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=4.0" defer></script>
 </body>
 </html>
