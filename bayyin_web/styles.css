@@ -365,6 +365,45 @@ body {
   box-shadow: 0 16px 34px rgba(200, 16, 46, 0.44);
 }
 
+.btn-obsidian-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(17, 18, 22, 0.14);
+  text-decoration: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(110deg, var(--obsidian) 0%, #241016 70%, #4a0a16 100%);
+  box-shadow: 0 10px 24px rgba(17, 18, 22, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-obsidian-download:hover {
+  transform: translateY(-2px);
+  border-color: var(--crimson);
+  box-shadow: 0 14px 30px rgba(200, 16, 46, 0.28);
+}
+
+.btn-obsidian-download .apk-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 16, 46, 0.28);
+  border: 1px solid rgba(255, 180, 190, 0.35);
+  color: #ffe4e6;
+}
+
+.about-download-wrap {
+  margin-top: 18px;
+}
+
 .btn-demo-play {
   display: inline-flex;
   align-items: center;
