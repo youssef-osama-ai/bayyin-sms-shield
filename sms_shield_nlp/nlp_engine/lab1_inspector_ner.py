@@ -1,30 +1,4 @@
-"""
-==============================================================================
-MODULE 2: TEXT INSPECTOR, NLTK TOKENIZER, SPACY POS/NER & IMPERSONATION CHECKER
-==============================================================================
-[USED FROM: Lab 1 — Exploring Natural Language with Python (Lab_1.ipynb)]
-Exact libraries, functions, and concepts applied directly from Lab 1:
-  - Libraries: `re`, `math`, `string`, `collections.Counter`,
-    `nltk` (`from nltk.tokenize import word_tokenize, sent_tokenize` with
-    `punkt` & `punkt_tab`), `spacy` (`spacy.load("en_core_web_sm")`,
-    `spacy.blank("ar")` + `EntityRuler`, `spacy.explain(ent.label_)`)
-  - Task 1 (Text statistics): `len(text)`, `word_count`, `first_word`,
-    `last_word`, `unique_word_count`, `longest_word`, punctuation & digit density
-  - Task 2 & 3 (NLTK Tokenization): `word_tokenize(text)`, `sent_tokenize(text)`,
-    and `avg_tokens_per_sentence`
-  - Task 4 (spaCy POS Tagging): `doc = nlp(text)`, `token.pos_`, `token.tag_`,
-    extracting `nouns` (`NOUN`/`PROPN`), `verbs` (`VERB`), `adjectives` (`ADJ`)
-  - Task 5 & Final Challenge (`mini_nlp_inspector`):
-      * Part A — Text Statistics
-      * Part B — Word Tokens
-      * Part C — Named Entities (`PERSON`, `ORG`, `GPE`/`LOC`, `DATE`, `MONEY`)
-        with `spacy.explain(ent.label_)` meanings
-      * Part D — POS Analysis
-  - Project Extension: Arabic/Egyptian `spacy.blank("ar")` + `EntityRuler` ORG
-    NER + Sender-vs-Entity Impersonation Detection (catches personal 010/011/
-    012/015 numbers pretending to be Egyptian banks, wallets, or gov agencies!)
-==============================================================================
-"""
+# اللاب 1: تقطيع النص، إحصائيات الكلمات، واستخراج الجهات وكشف الانتحال (NLTK + spaCy)
 
 from __future__ import annotations
 
@@ -41,10 +15,6 @@ import spacy
 
 from .lab2_regex_shield import EGYPTIAN_PHONE_RE, normalize_arabic_text
 
-
-# Arabic/Egyptian Named Entity Lexicon (registered into spaCy's EntityRuler!)
-# Strictly separates E-Wallets ("فودافون كاش") from Telecom Brands ("فودافون مصر")
-# and carries official domains + spoof tokens for independent Domain-vs-Brand Verification.
 OFFICIAL_ENTITIES_LEXICON: Dict[str, Dict[str, object]] = {
     "البنك الأهلي المصري": {
         "aliases": ["البنك الاهلي", "الاهلي المصري", "الاهلي نت", "nbe", "national bank of egypt", "البنك الاهلى"],
@@ -159,7 +129,6 @@ OFFICIAL_ENTITIES_LEXICON: Dict[str, Dict[str, object]] = {
 WORD_TOKEN_RE = re.compile(r"[\u0600-\u06FFa-zA-Z0-9_]+|[^\s\w]")
 SENTENCE_SPLIT_RE = re.compile(r"[.!؟?\n]+")
 
-# Action verbs indicating the sender is pretending to act AS the official entity (not casual friend chat)
 OFFICIAL_VOICE_CUES = re.compile(
     r"(?:عميل|عزيزي|تنبيه|اشعار|تحذير|تم\s*(?:اختيار\s*رقمك|ايقاف|تعليق|تجميد|استلام|ايداع|خصم|رصد)|سيتم\s*(?:الغاء|ايقاف|تجميد)|يرجي|شحنتك|طردك|محفظتك|بطاقتك|حسابك|مخالفه\s*مروريه|قسم\s*(?:مراجعه|الامان|البطاقات)|اداره\s*الامان|فريق\s*الحمايه|الدعم\s*الفني\s*للبنك)",
     re.IGNORECASE,
@@ -170,24 +139,18 @@ GENERIC_BANK_ROLE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Lazy singletons for Lab 1 spaCy pipelines (loaded once per process)
 _NLP_EN = None
 _NLP_AR = None
 
-
+# تحميل موديل spaCy الإنجليزي مرة واحدة لاستخراج الكيانات وأقسام الكلام
 def get_spacy_en():
-    """Load exact Lab 1 English model `spacy.load('en_core_web_sm')` once."""
     global _NLP_EN
     if _NLP_EN is None:
         _NLP_EN = spacy.load("en_core_web_sm")
     return _NLP_EN
 
-
+# إنشاء موديل spaCy عربي مع قاموس الجهات المصرية (بنوك، محافظ، شركات اتصالات)
 def get_spacy_ar():
-    """
-    Build a real spaCy Arabic pipeline (`spacy.blank('ar')` + `entity_ruler`)
-    loaded with all Egyptian Bank, E-Wallet, and Government ORG patterns.
-    """
     global _NLP_AR
     if _NLP_AR is None:
         nlp_ar = spacy.blank("ar")
@@ -201,9 +164,8 @@ def get_spacy_ar():
         _NLP_AR = nlp_ar
     return _NLP_AR
 
-
+# تقطيع النص إلى كلمات باستخدام NLTK
 def _safe_nltk_word_tokenize(text: str) -> List[str]:
-    """Run Lab 1 `nltk.tokenize.word_tokenize` (falls back only if punkt data is missing)."""
     if not text:
         return []
     try:
@@ -211,34 +173,22 @@ def _safe_nltk_word_tokenize(text: str) -> List[str]:
     except LookupError:
         return WORD_TOKEN_RE.findall(text)
 
-
+# تقسيم النص إلى جمل مع دعم علامة الاستفهام العربية
 def _safe_nltk_sent_tokenize(text: str) -> List[str]:
-    """Run Lab 1 `nltk.tokenize.sent_tokenize` + Arabic `؟` support."""
     if not text or not text.strip():
         return []
     try:
         sents = sent_tokenize(text.strip())
     except LookupError:
         sents = [s.strip() for s in SENTENCE_SPLIT_RE.split(text.strip()) if s.strip()]
-    # Also split on Arabic question mark `؟` if present inside a sentence
     expanded = []
     for s in sents:
         parts = [p.strip() for p in re.split(r"(?<=؟)\s+", s) if p.strip()]
         expanded.extend(parts or [s])
     return expanded
 
-
+# دالة الفحص اللغوي الشامل للرسالة (عدد الكلمات، الجمل، أقسام الكلام، والكيانات)
 def mini_nlp_inspector(text: str) -> Dict[str, Any]:
-    """
-    [Exact Lab 1 Final Challenge — Mini NLP Inspector]
-    Runs the exact 4-part inspection pipeline from Lab_1.ipynb:
-      - Part A: Text Statistics (sentences, word_tokens, unique_word_tokens,
-                first_word, last_word, longest_word, avg_tokens_per_sentence)
-      - Part B: NLTK Word Tokens (`word_tokenize`)
-      - Part C: spaCy Named Entities (`people`, `organizations`, `locations`, `dates`,
-                plus full `entities` with `spacy.explain(ent.label_)`)
-      - Part D: spaCy POS Analysis (`nouns`, `verbs`, `adjectives`, `pos_tags`)
-    """
     clean_text = (text or "").strip()
     sentences = _safe_nltk_sent_tokenize(clean_text)
     word_tokens = _safe_nltk_word_tokenize(clean_text)
@@ -306,8 +256,9 @@ def mini_nlp_inspector(text: str) -> Dict[str, Any]:
         },
     }
 
-
 @dataclass
+
+# هيكل حفظ نتائج التحليل والكيانات ودرجة خطورة الانتحال
 class InspectorNERResult:
     lab_source: str = "Lab 1 — NLTK Tokenization, Text Stats & spaCy POS/NER"
     char_count: int = 0
@@ -327,25 +278,20 @@ class InspectorNERResult:
     pos_summary: Dict[str, List[str]] = field(default_factory=dict)
     spacy_entities: List[Dict[str, str]] = field(default_factory=list)
     entities: List[Dict[str, str]] = field(default_factory=list)
-    sender_type: str = "UNKNOWN"  # PERSONAL_MOBILE | OFFICIAL_ALPHANUMERIC | UNKNOWN
+    sender_type: str = "UNKNOWN"
     impersonation_detected: bool = False
     impersonated_entity: str = ""
-    impersonation_type: str = "NONE"  # NONE | SENDER_MISMATCH | DOMAIN_BRAND_SPOOF | PERSONAL_SUPPORT_CLAIM
+    impersonation_type: str = "NONE"
     reasons_ar: List[str] = field(default_factory=list)
     inspector_risk_score: float = 0.0
     numeric_features: Dict[str, float] = field(default_factory=dict)
 
-
+# محرك اللاب الأول: فحص النص واستخراج الجهات الرسمية ومقارنتها بالمُرسِل والرابط
 class TextInspectorNER:
-    """
-    [Lab 1 Engine] Mini NLP Inspector for Arabic/Egyptian & English SMS messages.
-    Uses exact Lab 1 libraries (`nltk.word_tokenize`, `nltk.sent_tokenize`,
-    `spacy.load('en_core_web_sm')`, `spacy.blank('ar')` + `EntityRuler`,
-    `spacy.explain`, `Counter`, `string`, `math`) for tokenization, text stats,
-    POS analysis, Named Entity Recognition, and Sender-vs-Entity Impersonation!
-    """
 
     @staticmethod
+
+    # تصنيف نوع المُرسِل (رقم موبايل شخصي، اسم رسمي، أو مجهول)
     def classify_sender(sender: str) -> str:
         s = (sender or "").strip()
         if not s:
@@ -357,6 +303,7 @@ class TextInspectorNER:
             return "OFFICIAL_ALPHANUMERIC"
         return "UNKNOWN"
 
+    # تشغيل التحليل الكامل لهذه الطبقة وإرجاع النتائج
     def analyze(
         self,
         body: str,
@@ -364,20 +311,10 @@ class TextInspectorNER:
         fast_batch: bool = False,
         suspicious_urls: Optional[List[str]] = None,
     ) -> InspectorNERResult:
-        """
-        Run full Lab 1 NLP Inspector + Impersonation Detection.
-        - `fast_batch=False` (default, used for all API calls & tests): executes full
-          NLTK (`word_tokenize`, `sent_tokenize`) + spaCy `en_core_web_sm` POS/NER +
-          spaCy Arabic `EntityRuler` ORG NER!
-        - `fast_batch=True` (used ONLY during 83k bulk matrix extraction in `train_models.py`
-          where only the 9 numeric features are needed): skips slow neural English POS/NER
-          while keeping identical numeric features.
-        """
         res = InspectorNERResult()
         raw = (body or "").strip()
         norm = normalize_arabic_text(raw).lower()
 
-        # 1. Text Statistics & NLTK Tokenization (Lab 1 Tasks 1, 2 & 3)
         res.char_count = len(raw)
         if fast_batch:
             res.tokens = WORD_TOKEN_RE.findall(norm)
@@ -400,7 +337,6 @@ class TextInspectorNER:
         digit_count = sum(ch.isdigit() for ch in raw)
         res.digit_ratio = round(digit_count / max(1, res.char_count), 4)
 
-        # Lexical entropy using Lab 1 `Counter` & `math.log2`
         if words_only:
             counts = Counter(w.lower() for w in words_only)
             total_w = len(words_only)
@@ -409,7 +345,6 @@ class TextInspectorNER:
                 4,
             )
 
-        # 2. Named Entity Recognition & POS Tagging (Lab 1 Tasks 4, 5 & Final Challenge)
         res.sender_type = self.classify_sender(sender)
         sender_norm = (sender or "").strip().lower()
 
@@ -417,7 +352,6 @@ class TextInspectorNER:
         seen_orgs = set()
 
         if not fast_batch:
-            # 2a. Arabic/Egyptian spaCy `EntityRuler` ORG NER (`spacy.blank("ar")`)
             nlp_ar = get_spacy_ar()
             ar_doc = nlp_ar(norm)
             for ent in ar_doc.ents:
@@ -435,7 +369,6 @@ class TextInspectorNER:
                             "subtype": subtype,
                         })
 
-            # 2b. English / Multilingual spaCy `en_core_web_sm` POS + NER (exact Lab 1 model!)
             nlp_en = get_spacy_en()
             en_doc = nlp_en(raw)
             res.pos_summary = {
@@ -452,8 +385,6 @@ class TextInspectorNER:
                 for ent in en_doc.ents
             ]
 
-        # Ensure substring-level Arabic alias recall while strictly skipping broad telecom
-        # brand if the more specific wallet entity (e.g. "فودافون كاش") was already matched.
         for canonical_name, meta in OFFICIAL_ENTITIES_LEXICON.items():
             if canonical_name in seen_orgs:
                 continue
@@ -472,7 +403,6 @@ class TextInspectorNER:
                     })
                     break
 
-        # Also clean duplicate broad telecom entity if spaCy EntityRuler matched both wallet & telecom
         if "فودافون كاش" in seen_orgs:
             res.entities = [e for e in res.entities if e["text"] != "فودافون مصر (Vodafone)"]
             matched_orgs = [(n, m) for n, m in matched_orgs if n != "فودافون مصر (Vodafone)"]
@@ -483,15 +413,10 @@ class TextInspectorNER:
             res.entities = [e for e in res.entities if e["text"] != "اتصالات مصر (e&)"]
             matched_orgs = [(n, m) for n, m in matched_orgs if n != "اتصالات مصر (e&)"]
 
-        # 3. Sender-vs-Entity & Domain-vs-Brand Impersonation Detection
-        #    Strictly distinguishes benign brand mention ("عرض فودافون في التطبيق الرسمي")
-        #    from real impersonation (personal mobile OR fake/spoofed domain).
         risk = 0.0
         uses_official_voice = bool(OFFICIAL_VOICE_CUES.search(norm))
         susp_urls = suspicious_urls or []
 
-        # 3a. Domain-vs-Brand Verification (works even when Sender is empty/UNKNOWN on web!)
-        # 3a-0. Brand extracted from the suspicious URL host itself (e.g. secure-cib.xyz -> CIB)
         for u in susp_urls:
             h = re.sub(r"^https?://", "", u.strip(), flags=re.IGNORECASE).split("/", 1)[0].lower()
             for cname, cmeta in OFFICIAL_ENTITIES_LEXICON.items():
@@ -536,7 +461,6 @@ class TextInspectorNER:
                         spoof_done = True
                         break
 
-        # 3b. Sender-vs-Entity Verification (Personal mobile / mismatched alphanumeric sender)
         if not res.impersonation_detected:
             if matched_orgs and res.sender_type == "PERSONAL_MOBILE" and uses_official_voice:
                 org_name, _ = matched_orgs[0]
@@ -572,7 +496,6 @@ class TextInspectorNER:
 
         res.inspector_risk_score = round(min(1.0, max(0.0, risk)), 4)
 
-        # Numeric feature vector fed into Lab 3 classifier (keys kept 100% backward-compatible!)
         res.numeric_features = {
             "char_count": float(res.char_count),
             "word_count": float(res.word_count),
